@@ -1,0 +1,12 @@
+Time：飞控回传时电脑时间，不能作为精确的时间，仅供参考
+Time_Stamp：时间戳，精确的时间序列
+CTRLOUT_YAW：电流，有100倍缩放
+CTRLOUT_THR：拍动频率，有100倍缩放
+GYR_X/Y/Z：角速度，单位deg/s
+TAR_SPD_X/Y/Z：加速度，单位0.1g（水平静止时TAR_SPD_Z为-10，表示受到垂直向上1g的支持力）
+BatVoltage：电压
+CTRLOUT_ROL：滚转控制量输出
+CTRLOUT_PIT：俯仰控制量输出
+RCROL / RCPIT / RCTHR：滚转、俯仰、油门遥控器杆量
+TAR_ROL / TAR_PIT ：滚转、俯仰目标姿态角
+ATT_ROL、ATT_PIT、ATT_YAW：三轴姿态角

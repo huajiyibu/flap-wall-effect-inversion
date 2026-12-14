@@ -1,0 +1,90 @@
+<Slide style={{
+    position: 'relative',
+    overflow: 'hidden',
+    backgroundImage: "url('assets/bg3.jpg')",
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    width: 1280.5000524934383,
+    height: 720
+}}>
+    {/* template-source: slides/27.slide */}
+    {/* 形状 */}
+    <Shape id="000082"  preset="rect" background={{"color":"#0F3D68"}} ln={{"egLineFillProperties":{"noFill":true}}} prstGeom={{"prst":5}} style={{ position: 'absolute', left: 1216, top: 670, width: 52, height: 42, background: '#0F3D68' }} />
+
+    {/* 文本框 */}
+    <Shape id="000083"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} style={{ position: 'absolute', left: 1219, top: 673, width: 46, height: 36 }} />
+
+    {/* 形状 */}
+    <Shape id="000086"  preset="rect" background={{"color":"#0F3D68"}} ln={{"egLineFillProperties":{"noFill":true}}} prstGeom={{"prst":5}} style={{ position: 'absolute', left: 0, top: 705, width: 1281, height: 15, background: '#0F3D68' }} />
+    {/* 文本框 */}
+    <Shape id="000c25"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"wrap":1,"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"4.2 如何采集","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"en-US","altLang":"zh-CN","sz":3000,"b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 106, top: 19, width: 295, height: 58, display: 'flex' }} />
+
+    {/* 形状 */}
+    <Shape id="000c26"  background={{"color":"#113E6A"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 45, top: 23, width: 50, height: 59, background: '#113E6A', clipPath: 'path("M0.209 0.648 C0.267 0.648, 0.319 0.667, 0.357 0.699, L0.678 0.483 C0.667 0.465, 0.662 0.445, 0.662 0.424, C0.662 0.398, 0.669 0.374, 0.683 0.354, L0.470 0.203 C0.446 0.222, 0.413 0.233, 0.378 0.233, C0.301 0.233, 0.239 0.181, 0.239 0.116, C0.239 0.053, 0.301 0.000, 0.378 0.000, C0.453 0.000, 0.516 0.053, 0.516 0.116, C0.516 0.134, 0.510 0.151, 0.503 0.166, L0.718 0.319 C0.747 0.295, 0.787 0.282, 0.831 0.282, C0.923 0.282, 1.000 0.345, 1.000 0.424, C1.000 0.502, 0.923 0.567, 0.831 0.567, C0.782 0.567, 0.739 0.549, 0.707 0.521, L0.390 0.736 C0.408 0.761, 0.418 0.791, 0.418 0.824, C0.418 0.921, 0.324 1.000, 0.209 1.000, C0.094 1.000, 0.000 0.921, 0.000 0.824, C0.000 0.727, 0.094 0.648, 0.209 0.648, Z")' }} />
+
+    {/* 形状 */}
+    <Shape id="000c27"  background={{"color":"#DDDDDD"}} ln={{"egLineFillProperties":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"808080"}}}},"egLineDashProperties":{"prstDash":{"val":1}},"egLineJoinProperties":{"round":true},"headEnd":{"type":1,"w":2,"len":2},"tailEnd":{"type":1,"w":2,"len":2},"w":9525,"cap":3,"cmpd":1}} style={{ position: 'absolute', left: 129, top: 111, width: 436, height: 530, background: '#DDDDDD', border: '1px solid #808080', clipPath: 'path("M0.035 0.000 L0.965 0.000 C0.984 0.000, 1.000 0.013, 1.000 0.029, L1.000 0.971 C1.000 0.987, 0.984 1.000, 0.965 1.000, L0.035 1.000 C0.016 1.000, 0.000 0.987, 0.000 0.971, L0.000 0.029 C0.000 0.013, 0.016 0.000, 0.035 0.000, Z")' }} />
+
+    {/* 形状 */}
+    <Shape id="000c28"  background={{"color":"#292929"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 117, top: 127, width: 11, height: 66, background: '#292929', clipPath: 'path("M1.000 0.000 L0.000 0.136 L0.000 1.000 L1.000 0.864 L1.000 0.000 Z")' }} />
+
+    {/* 形状 */}
+    <Shape id="000c29"  background={{"color":"#113E6A"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 117, top: 136, width: 293, height: 57, background: '#113E6A', clipPath: 'path("M1.000 0.000 L0.000 0.000 L0.000 1.000 L1.000 1.000 L0.942 0.507 L1.000 0.000 Z")' }} />
+
+    {/* 文本框 */}
+    <Shape id="000c2a"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"采集要求","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":2600,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 144, top: 138, width: 233, height: 52, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="000c2b"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"pPr":{"algn":4},"egTextRun":[
+        {"r":{"t":"一、采样率：全部通道 ≥ 2 kHz。快通路需 f_s ≥ 2Nf，N = 64、f = 10 Hz 时约 1.3 kHz。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"en-US","altLang":"zh-CN"}},
+      {"pPr":{"algn":4},"egTextRun":[],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US"}},
+      {"pPr":{"algn":4},"egTextRun":[
+        {"r":{"t":"二、同步：硬件触发或统一时钟。相位对齐完全依赖同步，时间戳误差直接变成相位误差。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"en-US","altLang":"zh-CN"}},
+      {"pPr":{"algn":4},"egTextRun":[],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"en-US","altLang":"zh-CN"}},
+      {"pPr":{"algn":4},"egTextRun":[
+        {"r":{"t":"三、标定：远地 H ≥ 5L 正常飞行取 300 周期，同 f、姿态覆盖 −5°/0/+5°，每次上电重测。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 148, top: 210, width: 361, height: 417, display: 'flex' }} />
+
+    {/* 形状 */}
+    <Shape id="000c2c"  background={{"color":"#DDDDDD"}} ln={{"egLineFillProperties":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"808080"}}}},"egLineDashProperties":{"prstDash":{"val":1}},"egLineJoinProperties":{"round":true},"headEnd":{"type":1,"w":2,"len":2},"tailEnd":{"type":1,"w":2,"len":2},"w":9525,"cap":3,"cmpd":1}} style={{ position: 'absolute', left: 635, top: 111, width: 436, height: 530, background: '#DDDDDD', border: '1px solid #808080', clipPath: 'path("M0.035 0.000 L0.965 0.000 C0.984 0.000, 1.000 0.013, 1.000 0.029, L1.000 0.971 C1.000 0.987, 0.984 1.000, 0.965 1.000, L0.035 1.000 C0.016 1.000, 0.000 0.987, 0.000 0.971, L0.000 0.029 C0.000 0.013, 0.016 0.000, 0.035 0.000, Z")' }} />
+
+    {/* 形状 */}
+    <Shape id="000c2d"  background={{"color":"#292929"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 623, top: 127, width: 11, height: 66, background: '#292929', clipPath: 'path("M1.000 0.000 L0.000 0.136 L0.000 1.000 L1.000 0.864 L1.000 0.000 Z")' }} />
+
+    {/* 形状 */}
+    <Shape id="000c2e"  background={{"color":"#113E6A"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 623, top: 136, width: 293, height: 57, background: '#113E6A', clipPath: 'path("M1.000 0.000 L0.000 0.000 L0.000 1.000 L1.000 1.000 L0.942 0.507 L1.000 0.000 Z")' }} />
+
+    {/* 文本框 */}
+    <Shape id="000c2f"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"数据规格","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":2600,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 649, top: 138, width: 233, height: 52, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="000c30"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"pPr":{"algn":4},"egTextRun":[
+        {"r":{"t":"一、高度档：H/L = 0.2、0.3、0.4、0.5、0.7、1.0、1.5、2.0，每档 3 次起落 × 30 周期。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"en-US","altLang":"zh-CN"}},
+      {"pPr":{"algn":4},"egTextRun":[],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US"}},
+      {"pPr":{"algn":4},"egTextRun":[
+        {"r":{"t":"二、运动段：垂直升降与水平平移，含加减速，2–3 组，速度覆盖实际使用范围。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"en-US","altLang":"zh-CN"}},
+      {"pPr":{"algn":4},"egTextRun":[],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"en-US","altLang":"zh-CN"}},
+      {"pPr":{"algn":4},"egTextRun":[
+        {"r":{"t":"三、标签：动捕 ≥ 120 Hz 给位置与姿态；近壁姿态段 H/L = 0.3、0.6 × 三个俯仰角。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 651, top: 210, width: 360, height: 417, display: 'flex' }} />
+</Slide>

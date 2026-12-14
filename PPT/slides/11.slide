@@ -1,0 +1,139 @@
+<Slide style={{
+    position: 'relative',
+    overflow: 'hidden',
+    backgroundImage: "url('assets/bg3.jpg')",
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    width: 1280.5000524934383,
+    height: 720
+}}>
+    {/* template-source: slides/04.slide */}
+    {/* 形状 */}
+    <Shape id="000082"  preset="rect" background={{"color":"#0F3D68"}} ln={{"egLineFillProperties":{"noFill":true}}} prstGeom={{"prst":5}} style={{ position: 'absolute', left: 1216, top: 670, width: 52, height: 42, background: '#0F3D68' }} />
+
+    {/* 文本框 */}
+    <Shape id="000083"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} style={{ position: 'absolute', left: 1219, top: 673, width: 46, height: 36 }} />
+
+    {/* 形状 */}
+    <Shape id="000086"  preset="rect" background={{"color":"#0F3D68"}} ln={{"egLineFillProperties":{"noFill":true}}} prstGeom={{"prst":5}} style={{ position: 'absolute', left: 0, top: 705, width: 1281, height: 15, background: '#0F3D68' }} />
+    {/* 文本框 */}
+    <Shape id="0001c7"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"wrap":1,"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"4.1 记录哪些数据","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","sz":3000,"b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 106, top: 19, width: 343, height: 58, display: 'flex' }} />
+
+    {/* 形状 */}
+    <Shape id="0001c8"  background={{"color":"#113E6A"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 45, top: 23, width: 50, height: 59, background: '#113E6A', clipPath: 'path("M0.209 0.648 C0.267 0.648, 0.319 0.667, 0.357 0.699, L0.678 0.483 C0.667 0.465, 0.662 0.445, 0.662 0.424, C0.662 0.398, 0.669 0.374, 0.683 0.354, L0.470 0.203 C0.446 0.222, 0.413 0.233, 0.378 0.233, C0.301 0.233, 0.239 0.181, 0.239 0.116, C0.239 0.053, 0.301 0.000, 0.378 0.000, C0.453 0.000, 0.516 0.053, 0.516 0.116, C0.516 0.134, 0.510 0.151, 0.503 0.166, L0.718 0.319 C0.747 0.295, 0.787 0.282, 0.831 0.282, C0.923 0.282, 1.000 0.345, 1.000 0.424, C1.000 0.502, 0.923 0.567, 0.831 0.567, C0.782 0.567, 0.739 0.549, 0.707 0.521, L0.390 0.736 C0.408 0.761, 0.418 0.791, 0.418 0.824, C0.418 0.921, 0.324 1.000, 0.209 1.000, C0.094 1.000, 0.000 0.921, 0.000 0.824, C0.000 0.727, 0.094 0.648, 0.209 0.648, Z")' }} />
+
+    {/* 形状 */}
+    <Shape id="0001c9"  preset="ellipse" ln={{"egLineFillProperties":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}}},"egLineDashProperties":{"prstDash":{"val":1}},"egLineJoinProperties":{"round":true},"headEnd":{"type":1,"w":2,"len":2},"tailEnd":{"type":1,"w":2,"len":2},"w":28575,"cap":3,"cmpd":1}} prstGeom={{"prst":1}} style={{ position: 'absolute', left: 116, top: 128, width: 0, height: 552, border: '3px solid #292929', borderRadius: '50%' }} />
+
+    {/* 形状 */}
+    <Shape id="0001ca"  preset="ellipse" background={{"color":"#113E6A"}} ln={{"egLineFillProperties":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}}},"egLineDashProperties":{"prstDash":{"val":1}},"egLineJoinProperties":{"round":true},"headEnd":{"type":1,"w":2,"len":2},"tailEnd":{"type":1,"w":2,"len":2},"w":7,"cap":3,"cmpd":1}} prstGeom={{"prst":35}} style={{ position: 'absolute', left: 104, top: 120, width: 23, height: 22, background: '#113E6A', border: '0px solid #FFFFFF' }} />
+
+    {/* 形状 */}
+    <Shape id="0001cb"  preset="ellipse" background={{"color":"#113E6A"}} ln={{"egLineFillProperties":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}}},"egLineDashProperties":{"prstDash":{"val":1}},"egLineJoinProperties":{"round":true},"headEnd":{"type":1,"w":2,"len":2},"tailEnd":{"type":1,"w":2,"len":2},"w":7,"cap":3,"cmpd":1}} prstGeom={{"prst":35}} style={{ position: 'absolute', left: 104, top: 223, width: 23, height: 22, background: '#113E6A', border: '0px solid #FFFFFF' }} />
+
+    {/* 形状 */}
+    <Shape id="0001cc"  preset="ellipse" background={{"color":"#113E6A"}} ln={{"egLineFillProperties":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}}},"egLineDashProperties":{"prstDash":{"val":1}},"egLineJoinProperties":{"round":true},"headEnd":{"type":1,"w":2,"len":2},"tailEnd":{"type":1,"w":2,"len":2},"w":7,"cap":3,"cmpd":1}} prstGeom={{"prst":35}} style={{ position: 'absolute', left: 104, top: 311, width: 23, height: 22, background: '#113E6A', border: '0px solid #FFFFFF' }} />
+
+    {/* 形状 */}
+    <Shape id="0001cd"  preset="ellipse" background={{"color":"#113E6A"}} ln={{"egLineFillProperties":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}}},"egLineDashProperties":{"prstDash":{"val":1}},"egLineJoinProperties":{"round":true},"headEnd":{"type":1,"w":2,"len":2},"tailEnd":{"type":1,"w":2,"len":2},"w":7,"cap":3,"cmpd":1}} prstGeom={{"prst":35}} style={{ position: 'absolute', left: 104, top: 401, width: 23, height: 22, background: '#113E6A', border: '0px solid #FFFFFF' }} />
+
+    {/* 形状 */}
+    <Shape id="0001ce"  preset="ellipse" background={{"color":"#113E6A"}} ln={{"egLineFillProperties":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}}},"egLineDashProperties":{"prstDash":{"val":1}},"egLineJoinProperties":{"round":true},"headEnd":{"type":1,"w":2,"len":2},"tailEnd":{"type":1,"w":2,"len":2},"w":7,"cap":3,"cmpd":1}} prstGeom={{"prst":35}} style={{ position: 'absolute', left: 104, top: 499, width: 23, height: 22, background: '#113E6A', border: '0px solid #FFFFFF' }} />
+
+    {/* 形状 */}
+    <Shape id="0001cf"  preset="ellipse" background={{"color":"#113E6A"}} ln={{"egLineFillProperties":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}}},"egLineDashProperties":{"prstDash":{"val":1}},"egLineJoinProperties":{"round":true},"headEnd":{"type":1,"w":2,"len":2},"tailEnd":{"type":1,"w":2,"len":2},"w":7,"cap":3,"cmpd":1}} prstGeom={{"prst":35}} style={{ position: 'absolute', left: 104, top: 588, width: 23, height: 22, background: '#113E6A', border: '0px solid #FFFFFF' }} />
+
+    {/* 文本框 */}
+    <Shape id="0001d0"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"wrap":1,"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"三轴比力","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 322, top: 111, width: 116, height: 39, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="0001d1"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"IMU 加速度计，机体坐标系，m/s²。慢通路里的 a_z 由它得到。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 326, top: 144, width: 801, height: 68, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="0001d2"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"wrap":1,"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"三轴角速度","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 325, top: 215, width: 165, height: 39, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="0001d3"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"wrap":1,"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"电压与电流","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 325, top: 303, width: 116, height: 39, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="0001d4"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"wrap":1,"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"电机转角 / 霍尔","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 325, top: 392, width: 116, height: 39, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="0001d5"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"wrap":1,"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"动捕四点坐标","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 325, top: 490, width: 165, height: 39, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="0001d6"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"wrap":1,"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"零位与辅助量","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 325, top: 580, width: 116, height: 39, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="0001d7"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"IMU 陀螺直接输出，rad/s，无需差分，不放大噪声。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 326, top: 250, width: 781, height: 39, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="0001d8"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"机载采集，V 与 A，两者相乘得功率 P，是判断地效的主通道。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 326, top: 342, width: 781, height: 39, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="0001d9"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"ESC 输出，作相位基准；力过零点随 H 移动，不宜作基准。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 326, top: 431, width: 793, height: 39, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="0001da"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"4 点 × 3 维共 12 维，mm。既作标签（减地面零位），也解算姿态。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 326, top: 530, width: 781, height: 39, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="0001db"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"地面零位、电池电压、电机温度，每次起落前后各记一次。","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 326, top: 614, width: 801, height: 68, display: 'flex' }} />
+
+    {/* 形状 */}
+
+    {/* 形状 */}
+
+    {/* 形状 */}
+</Slide>

@@ -1,0 +1,38 @@
+# ---- WorkBuddy / 编辑器 / Python 缓存 ----
+.workbuddy/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# ---- 原始数据：只读，全部纳入版本控制，例外见下 ----
+# 上午的飞控测试（0-x），没有动捕，不纳入处理
+data/raw/*/flight_controller/0-*.csv
+
+# ---- 流水线产物：可重新生成，不入库 ----
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+reports/*
+!reports/.gitkeep
+
+# ---- PPT 工具缓存与截图 ----
+PPT/.cache/
+PPT/.slidep/
+PPT/shots_full/
+PPT/shots_p1/
+PPT/shots_p2/
+PPT/source-view/
+
+# ---- 文献：第三方版权 PDF 与抽取产物不入库 ----
+文献/*.pdf
+文献/*.pages.json
+文献/*.transcript.json
+
+# ---- 系统文件 ----
+Thumbs.db
+desktop.ini
+~$*

@@ -1,0 +1,19 @@
+{
+  "version": "2",
+  "sourceFile": "答辩2.pptx",
+  "sourceHash": "sha256:213884138bcabae986d7adf98d4e8ba2c08e36b1ac32399c6ad09c552461b047",
+  "slideCount": 29,
+  "assetCount": 7,
+  "canvas": {
+    "width": 1281,
+    "height": 720
+  },
+  "size": {
+    "cx": 12196763,
+    "cy": 6858000,
+    "type": 15
+  },
+  "preserveRawData": true,
+  "createdAt": "2026-12-03T01:33:38.387Z",
+  "theme": "theme.json"
+}

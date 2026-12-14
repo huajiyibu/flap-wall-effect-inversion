@@ -1,0 +1,708 @@
+Information-Based Supervised Learning of
+In-Proximity Effects for 3D Distance Estimation
+and Collision Avoidance
+Jacob M. Anderson and Kam K. Leang
+Abstract—In-proximity effects (IPE) in 3D, specifically inground, in-ceiling, and in-wall effects, experienced by a rotary-wing
+aerial robot as it flies near obstacles are leveraged for obstacle
+distance estimation and collision-free motion control. Onboard
+motor commands and inertial measurement unit (IMU) signals are
+processed to enable the robot to essentially “feel” the presence of
+nearby obstacles through aerodynamic interactions. The physics
+of IPE, along with Shannon information, are used to tailor the
+input space and train a deep neural network (DNN) to estimate
+the distance to ground, ceiling, and wall features. Simulation and
+physical experimental results demonstrate reliable and robust obstacle detection and collision avoidance with a median distance
+estimation accuracy of 93.35%, 89.22%, and 90.67% for ground,
+ceiling, and wall, respectively. This new form of “sensing” is useful in environments with fog, smoke, dust, rain, or snow, where
+traditional proximity sensors and vision-based systems struggle to
+detect obstacles and determine distance.
+Index Terms—Aerial systems: perception and autonomy, deep
+learning methods, motion and path planning.
+I. INTRODUCTION
+C OLLISION-FREE flight, within close proximity to and
+around obstacles or through confined spaces, requires accurate obstacle distance estimation and precise motion control.
+This is especially true for rotary-wing aerial robots such as
+quadcopters, where complex aerodynamic interactions between
+the rotor wake and nearby obstacles induce in-proximity effects
+such as in-ground, in-ceiling, and in-wall effects [1], [2]. These
+near-obstacle effects can lead to an increased rate of collisions.
+On-board sensors such as camera, sonar, and LiDAR are often
+used to detect the presence of obstructions to keep the robot
+at a safe distance for collision-free navigation [3]. However,
+such sensors are bulky, heavy, and their weight and power
+requirements limit flight time and performance. Additionally,
+detecting and avoiding obstacles become difficult in challenging
+conditions that contain smoke, dust, fog, rain, and snow. These
+Received 8 October 2025; accepted 18 January 2026. Date of publication
+16 February 2026; date of current version 20 March 2026. This article was
+recommended for publication by Associate Editor X. Dong and Editor A. Bera
+upon evaluation of the reviewers’ comments. (Corresponding author: Kam K.
+Leang.)
+The authors are with the Dynamic Autonomous Robotics (DARC) Lab,
+Department of Mechanical Engineering, University of Utah, Salt Lake City UT
+84112 USA, and also with the University of Utah Robotics Center, Salt Lake
+City UT 84112 USA (e-mail: kam.k.leang@utah.edu).
+This article has supplementary downloadable material available at
+https://doi.org/10.1109/LRA.2026.3665068, provided by the authors.
+Digital Object Identifier 10.1109/LRA.2026.3665068
+Fig. 1. Quadcopter robot navigating through maze-like environments by
+estimating obstacle distance via IPE: (a) zigzagging around three walls and
+(b) flying up a ramp, detecting and flying around a wall, and then avoiding a
+small ceiling feature.
+conditions limit and hinder the performance of traditional proximity sensors, thus affecting the ability of the aerial robot to
+navigate safely [4].
+We introduce a new method for estimating obstacle distance that leverages the physics of in-proximity effects (IPE),
+specifically in-ground, in-ceiling, and in-wall effects, along with
+supervised learning and information theory. Our method uses
+motor commands and on-board inertial measurement unit (IMU)
+signals to enable a rotary-wing aerial robot to estimate the
+distances of nearby obstacles for collision-free navigation (see
+Fig. 1). Using the underlying IPE physics, it is shown that a set of
+deep neural networks (DNNs) can process the on-board signals
+to estimate the distance to ground, ceiling, and wall for motion
+control. In fact, as the robot approaches these features, changes in
+airflow above, below, or between the rotors lead to local changes
+in air pressure as illustrated in Fig. 2(a)–(c). Thus, the aerial
+robot experiences changes in thrusts and moments that affect its
+behavior. The experimental results in Fig. 2(d) and (e) show that
+2377-3766 © 2026 IEEE. All rights reserved, including rights for text and data mining, and training of artificial intelligence and similar technologies.
+Personal use is permitted, but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+
+Fig. 2. (a)–(c) In-ground, in-ceiling, and in-wall effects. Differences in pressure (Px relative to the atmospheric pressure Pa) induce forces Fe and moments
+τw that impact vehicle behavior. (d)–(f) IPEs observed through measured motor
+power as a function of the normalized distance (dx/R) between the rotor (with
+radius R) and obstacle.
+Fig. 3. Collision avoidance control scheme using estimated distance of detected obstacles from IPE-informed DNN.
+the required motor power decreases as the robot approaches a
+ground and ceiling feature, respectively. Similarly, the difference
+in motor power between the rotors closest to and farthest from a
+wall feature also changes with wall distance (see Fig. 2(f)). We
+also show that the Shannon information of the vehicle behavior
+has decreased sensitivity to expected behavior variation due
+to aerodynamic stochasticity and increased sensitivity to direct
+behavioral changes due to IPEs. By including these information
+terms in the DNN input space, the distance estimation accuracy
+is greatly improved.
+Fig. 3 illustrates our concept, where on-board motor commands and IMU signals are processed by an information-based
+DNN to estimate obstacle distance for collision avoidance. Our
+results show accuracies of 93.35%, 89.22%, and 90.67% to
+estimate the distance to ground, ceiling and wall, respectively.
+The inclusion of the information terms improves not only the
+repeatability of the DNN training processes but also the ability
+to generalize to situations not accounted for within the training
+sets. Using our method, a quadcopter robot is able to navigate
+its way through maze-like environments. For example, Fig. 1(a)
+shows the robot zig-zagging through three vertical walls without
+TABLE I
+COMPARISON OF CAPABILITIES OF PRIOR WORK AND PROPOSED APPROACH
+FOR GROUND (G), CEILING (C), AND WALL (W)
+collisions. Fig. 1(b) shows the robot flying up a ramp, detecting
+and going around a wall, and then avoiding a small ceiling
+feature. Because motor commands and IMU signals are used,
+our method can be readily applied to nearly any rotary-wing
+platform just through a software update, regardless of the robot
+configuration or sensor payload capabilities. No new hardware
+or mechanical design is needed.
+While many researchers have focused on modeling IPEs [5],
+[6], [7] and designing controllers to account for IPE-induced
+disturbances [8], [9], there is limited effort on leveraging IPEs
+for obstacle distance estimation and collision avoidance. Inground effects (IGEs) were first used to estimate relative ground
+proximity through changes in the motor inputs required to
+maintain a vehicle’s position [10]. Empirical relations between
+motor input and vehicle position were used for efficient trajectory planning [11]. An unscented Kalman filter and a classifier were used to estimate in-wall-effect induced forces and
+torques [12]. Ground obstacles were avoided with reinforcement
+learning [13]. Finally, wall obstacles were avoided using an
+extended Kalman filter (EKF) and a ducted-rotor shroud to
+amplify the in-wall effects [14].
+Table I compares the capabilities of our approach to prior
+works [10], [11], [12], [13], [14], where we can handle all
+three IPE effects (ground, ceiling, and wall). Even though faster
+performance has been achieved by detecting walls [14] through
+specialized rotor shroud designs, our work strictly focuses on
+processing onboard signals to estimate IPE in multiple directions. Thus, our work advances the state-of-the-art by the following novelty and contributions: (1) leveraging IPE and supervised
+learning to estimate the proximity of obstacles within a 3D environment; (2) incorporating Shannon information in the DNN
+input space to improve estimation accuracy; and (3) demonstrating collision-free navigation that utilizes the estimated obstacle
+distance as feedback. Our approach for obstacle detection is
+versatile and can be easily adapted to various multirotor configurations to augment sensing capabilities in challenging conditions
+and improve the robot’s overall performance.
+II. GROUND, CEILING, AND WALL IN-PROXIMITY EFFECTS
+The study of in-ground effects in helicopters dates back to
+the 1950s [15]. More recent research has explored in-ceiling
+effects (ICE) [11] and in-wall effects (IWE) [12], [14] for
+multirotor robots. For IGE, as shown in Fig. 2(d), up to 10% less
+motor power is required to hover when the vehicle approaches
+ground [5], [8], [16]. This is due to the rotor downwash being
+obstructed and forced to disperse radially against the ground surface [2]. Thus, the vehicle is ‘pushed’ away as it approaches
+the ground surface. Similarly for ICE [7], [17], less motor power
+is required to hover near a ceiling feature (see Fig. 2(e)). Thus,
+ICE ‘sucks’ the vehicle into the ceiling and it is observed to be
+approximately 50% less than IGE for the same vehicle. Both are
+often modeled by [15]
+T (z)
+T∞
+=
+[
+1 −
+( R
+4z
+)2]−1
+, (1)
+where T∞ is the out-of-proximity effect thrust, R is the rotor
+radius, and z is the ground-to-vehicle distance. Recently, models
+have been proposed to account for different multirotor configurations and rotor-blade geometry, for example for IGE [5]
+T (z)
+T∞
+= Cae−Cbz/R + 1, (2)
+while for ICEs, the thrust ratio is shown to be [18]
+T (z)
+T∞
+= 1
+2 + 1
+2
+√
+1 + ft(θ)
+8(z/R)2 . (3)
+In these equations, the model parameters are empirically fit
+to experimental data for a specific vehicle.
+Finally, for IWE, the experimental results in Fig. 2(f) show
+that the motor-power difference increases as the wall distance dw
+decreases, where the percent change between the in-proximity
+and out-of-proximity zones is approximately 7%. For ducted
+rotors, it has been shown that IWE increases the magnitude of a
+horizontal force [14], [19] and torque acting on the vehicle [6].
+Thus, the vehicle is ’pulled’ into the wall and this behavior can
+be modeled by an external force Fe and a torque τw into the
+wall (see Fig. 2(c)). From momentum theory and conservation
+of energy, horizontal thrust is given by [14]
+Fh = γh(dw/R)
+(√2ρAPA
+) 2
+3
+, (4)
+where ρ is the air density, A is the area of the rotor disk, PA is
+the aerodynamic power of the spinning rotor, and γh(·) is empirically fit and varies with the distance to a wall. It is noted that the
+torque on the vehicle, which is experimentally shown to develop
+due to IWEs, is not accounted for in existing IWE models. The
+horizontal thrust, however, is shown to increase as dw decreases.
+In Fig. 2(f), the dip in the response over dw = [5, 10] is believed
+to be caused by the combined wall-ground interaction pushing
+the robot away from the wall surface, therefore requiring a roll
+towards the wall to maintain position. More studies are needed
+to test this hypothesis.
+The measured results in Fig. 2(d)–(f) show that motor commands contains information about IPEs. These findings, along
+with the fact that data must be gathered to facilitate empirical fittings for existing IPE models, motivate our approach to
+utilize on-board signals, combined with supervised learning, to
+estimate the distance to obstacles for collision avoidance.
+III. PHYSICS-INFORMED INFORMATION-BASED DNN FOR
+OBSTACLE DISTANCE ESTIMATION
+A. Deep Neural Network Structure
+A deep neural network is used to estimate the: (1) intensity of
+the IPE and (2) distance to the obstacle surfaces, ˆdo. The chosen
+DNN is a simple fully-connected feedforward network using
+rectified linear units (ReLU) activation (Fig. 3). Each network
+consists of only 3 hidden layers with 24 neurons. During training,
+the mean-squared-error loss is evaluated, and dropout stochastic
+regularization is applied.
+Motivated by the underlying physics of IPEs and the results
+shown in Fig. 2, the primary inputs to the DNNs are the motor
+powers that relate to thrust and torque on the vehicle, i.e.,
+α[k] =
+{[u1[k], u2[k], u3[k], u4[k]] (ground/ceiling)
+[τ1,2[k], τ3,4[k], τ1,4[k], τ2,3[k]] (wall) . (5)
+The input power to the ith motor at each discrete time step k
+is denoted by ui[k] and the difference in power between the ith
+and jth motors is denoted by τi,j[k].
+B. DNN Information-Based Inputs to Handle Stochasticity
+Due to the turbulent nature of the aerodynamic interactions,
+there is a high level of stochasticity associated with the DNN
+inputs, α. To enable the DNNs to better handle the stochasticity,
+the DNN input space will include the information of the inputs.
+In order to justify, in a theoretical sense, why these inputs are
+useful for the stochastic process, we first define the Shannon
+information of a variable β as [20]
+I(β) = − log(p(β)), (6)
+where the marginal probability of β, assuming flight with no
+obstacles, is determined relative to a normal distribution
+p(β) =  (μ, σ) = 1
+√2πσ e −(β−μ)2
+2σ2 . (7)
+The distribution p(β) is formed by fitting data gathered during
+test flights, including both cases where the robot hovers at a
+set position and where a trajectory is followed at speeds up to
+0.0175 m/s without the presence of obstacles. Next, we assume
+that the base measured input β varies from its expected mean
+value by Δ; thus, the change in the variable can be written as
+Δβ = |(μ + Δ) − μ| = Δ. (8)
+However, the change in the information of the variable with
+respect to Δ, using the marginal probability (7), is
+ΔI(β) = |I(μ + Δ) − I(μ)| = Δ2
+2σ2 . (9)
+Thus, for a Gaussian baseline, the change in information is
+proportional to the squared deviation from the mean, Δ, normalized by the squared standard deviation, σ. This makes it
+less sensitive to small fluctuations caused by the stochasticity of
+the aerodynamic interactions compared to the standard inputs
+(8), while amplifying statistically unlikely deviations caused by
+direct IPEs. These information-based input features are deterministic transforms of the measured signals, and therefore, due
+to the data processing inequality, do not increase the information content available to the DNN. Instead, they introduce an
+additional coordinate that expresses each measurement as a normalized deviation from a nominal, far-from-obstacle, operating
+distribution. Since IPEs induce shifts in the distribution relative
+to the nominal hover behavior (see Fig. 2), this representation
+provides better-conditioned inputs for a finite ReLU network to
+learn the mapping to obstacle distance, improving the robustness
+to stochastic variability.
+
+Fig. 4. (a) Simulation setup for training/estimating ceiling distance. (b) Training trajectory and input. (c) DNN accuracy estimates: (c) for thrust and thrust
+pseudo entropy, with different time windows, and (d) trained with different
+combinations of thrust, Shannon information, and pseudo entropy inputs.
+To provide a notion of temporal change to the networks, the
+expectation of the information, ˜H, over a time window wh,
+˜H(β[k]) = −
+k∑
+j=k−wh
+p(β[j]) log(p(β[j])), (10)
+is used as an additional DNN input. This new pseudo entropy
+quantity is analogous to Shannon entropy except that not every
+possible outcome of the event is captured by the summation.
+Both the information I and the pseudo entropy ˜H provide better
+conditioned inputs relative to the expected system stochasticity.
+To the authors’ best knowledge, information-based terms have
+not been used to assist in identifying IPEs but are important as
+aerodynamic interactions are highly stochastic processes.
+IV. SIMULATION STUDY: ESTIMATING CEILING DISTANCE
+To initially understand the performance of the DNN distance
+estimator subject to different inputs (motor power signals and
+the information terms), a simulation and physical experiment
+were performed for in-ceiling effect. The simulation uses a basic
+six-DOF rigid body model of a quadrotor [21], with a mass of
+1.25 kg, 0.265-m arm length, and inertial parameters (Ixx, Iyy,
+Izz) = (0.0232, 0.0232, 0.0468) kg · m2. The ICE behavior
+is modeled by (1), which has been shown to accurately model
+ICE for multirotor systems [17]. Fig. 4(a) shows the simulation
+setup, where the quadrotor moves vertically between normalized
+distances dc/R ∈ [1.2, 6.30] from a ceiling obstacle, following
+a sinusoidal trajectory over a 5-minute period (see Fig. 4(b)).
+Twenty simulation trials were performed with flight data split
+70-30 between training and test sets for each DNN.
+The results for the distance estimation accuracy versus entropy time windows are shown in Fig. 4(c). The window lengths
+are between 2 to 280 measurements, normalized by the robot’s
+vertical translational time constant. For each window length, 200
+DNNs were trained. The average estimated ceiling distance over
+the test set is calculated by
+¯da = 1
+kf
+kf
+∑
+k=0
+(
+1 −
+[
+|do[k] − ˆdo[k]|/dmax
+])
+, (11)
+where do and ˆdo are the true and estimated distance to an
+obstacle, respectively, dmax is an upper bound on the DNN
+prediction range based on Fig. 2(e), and kf is the final trial
+timestep. The DNNs using a pseudo entropy window length of 40
+measurements (a time window ratio of 1.6) resulted in the highest
+median accuracy and the smallest variability between trained
+DNNs. This window range will be used for any network that
+uses the pseudo entropy as an input. When the pseudo-entropy
+window deviated from 40 measurements, the median accuracy
+decreased and the variability within the configuration’s estimation accuracy increased greatly. This decrease in performance
+is believed to be due to the information content continuing to
+be averaged down as the pseudo entropy calculation window
+increases, leading to the diminished ability to identify IPE from
+the signal as it is increasingly filtered.
+Next, the DNNs were trained using the inputs: (1) [¯α], (2)
+[¯α, ¯I], (3) [¯α, ¯H], and (4) [¯α, ¯I, ¯H], where each input is averaged across all motors. The results of the average estimated
+ceiling distances are shown in Fig. 4(d), where 200 DNNs were
+trained for each configuration. The DNNs using only the average
+motor power achieved a median accuracy of 51.32% with an
+interquartile range (IQR) of 10.06%. However, the DNNs with
+information-based inputs performed better, with an average
+median accuracy improvement of 45.67%. The IQR, on average,
+reduces to 15.6% of the IQR when only motor power is used.
+This result illustrates the benefit of using information-theoretic
+transforms of the vehicle behavior as additional inputs to the
+DNN. Even though the information terms are direct transforms
+of the motor power, they encode a sense of the expected vehicle
+behavior, process stochasticity, and have increased sensitivity to
+large IPE-induced changes. This supports the expected outcome
+consistent with the previously derived theoretical justification
+(9) for using information-based inputs. The effects of stochasticity are reduced on the measured vehicle behavior and the
+supervised learning, and thus the DNN is able to more accurately
+identify obstacle proximity.
+To determine whether the results with information terms
+were statistically significant, the almost stochastic order (ASO)
+test [22] is used. The ASO test calculates the ratio, W2 ∈ [0, 1],
+to which the stochastic order between two cumulative distribution functions (CDFs) is violated using
+W2(D1, D2) =
+∫
+χ(D−1
+1 (t) − D−1
+2 (t))2dt
+(W2(D1, D2))2 . (12)
+The constants D1 and D2 represent CDFs of the average estimation accuracies attained using two different DNN architectures,
+χ is the violation set where the stochastic order is being violated between the two CDFs, and W2(D1, D2) is the univariate
+l2-Wasserstein distance. An upper bound to the violation ratio
+can then be formulated, giving the minimal W2 value to ensure
+stochastic dominance, as
+min(D1, D2, αt) = W2(D1, D2) −
+√ n1 + n2
+n1n2
+ˆσ1,2Φ−1(αt).
+Here, n1 and n2 represent the number of samples in the D1
+and D2 CDFs, respectively, ˆσ1,2 is the estimated variance term,
+αt is the level of significance, and Φ−1 is an inverse normally
+distributed CDF. A DNN is determined to be stochastically
+dominant over another when the CDF of its accuracy scores for a
+test set compared to scores from another DNN architecture result
+in an min < τ . A significance level of αt = 0.05 is used (before
+adjusting for any pair-wise comparisons using the Bonferroni
+
+TABLE II
+min RESULTS FROM ASO TESTING ON DNNS USING DIFFERENT INPUTS FOR
+CEILING DISTANCE ESTIMATION
+correction) and τ = 0.2 is chosen based on a balance between
+Type I and Type II error rejection properties [22].
+Table II shows the ASO results where each min is the result
+of the DNN configuration left of the cell compared to the one
+listed above. It is noted that batches of 200 DNNs per input
+configuration were used because through a bootstrapped power
+analysis approach, batches of 200 DNNs were shown to result in
+a power greater than 0.8 and any further increase in the number
+of DNNs trained had a diminished effect on the uncertainty
+reduction of the ASO test. The ASO results show that the
+information terms improve estimation accuracy with statistical
+significance. However, the prediction performance between the
+different DNNs that use information-based inputs showed no
+statistically significant differences. Thus, the pseudo entropy
+will be further evaluated as a DNN input, but the Shannon
+information input will be the primary information-based input
+for improving obstacle detection performance. It is pointed out
+that calculating information is computationally efficient and
+does not require a history of data.
+To validate the results of the simulated ceiling obstacle distance estimation, a set of DNNs was trained on experimental
+data from trials using a physical quadrotor robot (Fig. 3). The
+accuracy distributions of DNNs trained on the physical data
+and using the same input configurations as the simulation case
+are shown in Fig. 4(c) and Fig. 4(d). When the experimental
+data is used, the prediction accuracy is consistently lower than
+that seen in the simulation results. However, the variation of
+the accuracy for both the different entropy calculation windows
+and for each different input configuration closely follows the
+trends seen in the simulation results. The lower accuracy is
+expected as the measured quadrotor parameters are less ideal
+and contain more variation than the simulated case. This leads to
+larger spreads in the inputs provided to the DNNs corresponding
+to each true obstacle distance seen during training, causing
+less certainty in the final distance estimation. Again, the DNN
+accuracy distribution results show that by including Shannon
+information or Shannon entropy terms as inputs, the prediction
+accuracy increases, and the training repeatability increases. The
+ASO results also show that the accuracy improvements gained
+are statistically significant.
+These initial simulation and experimental results for the ICE
+case provide evidence that a DNN can estimate the distance
+to an obstacle based on IPEs observed only through the motor
+power inputs. Also, by including information-based terms, the
+accuracy of the DNN distance estimates and the repeatability
+of the training process are greatly improved. Next, we extend the DNN structure to include IMU and EKF signals to
+experimentally estimate ground, ceiling, and wall distances, and
+use this information to demonstrate collision avoidance.
+V. ROBOT PLATFORM AND TEST ENVIRONMENT
+Physical experiments were conducted on a custom-designed,
+3D-printed quadrotor robot with 3-inch propellers (see Fig. 3).
+The robot weighs 134 g, has footprint of 11.5 cm × 11.5 cm,
+and hovers for 14 min. with a 2s 1100 mAh battery. The Bitcraze
+Crazyflie 2.0 flight controller has an onboard IMU with an EKF
+to estimate the robot’s state using motion capture position and
+attitude measurements [23]. Attitude and position PID control
+run at 500 Hz and 20 Hz, respectively.
+Experiments are carried out in a 4.9 m (16 ft) × 3.7 m
+(12 ft) × 2.1 m (7 ft) flight volume equipped with 22 motion
+capture cameras (OptiTrack Flex 13 cameras) running at 120 Hz
+to record the robot’s position and attitude. A ground station
+computer (GSC) runs Ubuntu 18.04 and the Robot Operating
+System (ROS) Melodic. The GSC controls the robot through a
+wireless radio link. All DNN tasks (such as training), including
+collision avoidance, are performed on the GSC through a ROS
+node architecture. Acrylic glass sheets were used as obstacles.
+Recorded motor input and IMU signals are low-pass filtered to minimize noise. The filter is implemented using the
+forward-backward filtering algorithm [24]. Alternatively, when
+implementing trained DNNs for real-time obstacle distance
+estimation, a discrete infinite impulse response filter is used
+y[k] = αdu[k] + (1 − αd)y[k − 1], (13)
+where y and u are the filtered and raw input signal, respectively,
+and αd ∈ [0, 1] is related to the cutoff frequency by
+fc = αd
+(1 − αd)2π fs. (14)
+The sampling frequency for all experiments is fs = 20 Hz.
+VI. EXPERIMENTAL STUDY: ESTIMATING GROUND, CEILING,
+AND WALL PROXIMITY
+A. Expanded DNN Input Space
+In addition to the information terms, the DNN inputs are
+further expanded with IMU and attitude estimation error to
+estimate physical ground, ceiling, and wall obstacle distances.
+These inputs are believed to improve the estimation accuracy by
+encoding additional vehicle behavior. The onboard IMU signals
+are translational acceleration a = [ax, ay, az] and rotational velocity ω = [ωx, ωy, ωz]. The attitude error is determined by an
+EKF, ˆΘe = [ ˆφ − φm, ˆθ − θm, ˆψ − ψm]T , where the estimated
+roll, pitch, and yaw are denoted by ˆφ, ˆθ, and ˆψ, respectively.
+The measured attitude, denoted by a subscript m, comes from
+the on-board IMU or measured with a motion capture system.
+Finally, the six different DNN input configurations for evaluation are: I1 = [α], I2 = [α, a, ω], I3 = [α, a, ω, ˆΘe], I4 =
+[α, a, ω, I], I5 = [α, a, ω, ˜H], and I6 = [α, a, ω, I, ˆΘe]. It is
+noted that this approach is vehicle-specific. However, to generalize the process, for example, to larger airframes, higher flight
+speeds, or to outdoor disturbances, nondimensional analysis is
+needed to understand the key features for the DNN inputs. Future
+work will focus on generalization of this approach.
+B. DNN Training Details
+For each type of obstacle, 200 DNNs were trained for each
+separate input configuration. Flight data was gathered from the
+
+TABLE III
+min RESULTS OF ALMOST STOCHASTIC ORDER TESTING ON DNNS USING DIFFERENT INPUT CONFIGURATIONS
+Fig. 5. Comparison between true, DNN estimated, and power model [11]
+estimated distances over six trials for (a) ground, (b) ceiling, and (c) wall trained
+on I4, I6, and I5, respectively.
+physical quadrotor robot as it flew a sinusoidal trajectory toward
+and away from each obstacle. The training process is stochastic
+due to the initialization of weights and dropout regularization for
+each network. Therefore, to assess the performance of networks
+trained under each input configuration, the average accuracy
+over the test set for each of the trained 200 networks using each
+input configuration is compared.
+C. Results and Discussion
+Examples of the DNN estimated distances trained on ground,
+ceiling, and wall, using inputs I4, I6, and I5, respectively,
+are shown in Fig. 5(a), (b), and (c). The ground and ceiling
+distance estimation results are directly compared to estimates
+developed by Gao et al. [11], where they used the power model
+¯α = a(do/R)b + c, with the coefficients a, b, and c determined
+through optimization to fit the measured motor data. The model
+was then inverted to estimate ground and ceiling distances.
+The results show that the average ground estimation accuracy
+is similar between the DNN estimator and the power model
+(94.0% vs. 94.5%). However, for the ceiling case, the DNN
+performed significantly better on average (91.2% vs. 82.4%),
+with considerably lower variation between trials. It is noted
+that no model was compared against for the wall case because
+existing models are specific to a vehicle configuration [14]. The
+results of distance estimation accuracy are shown in Fig. 6(a),
+along with the change in median estimation accuracy, and the
+spread of the accuracy for each input compared to I1 results
+Fig. 6. (a) Accuracy of DNN distance estimation for ground, ceiling, and wall
+vs. input type: (b) change in median prediction accuracy and (c) variability for
+each input and obstacle type.
+in Fig. 6(b) and (c). The ASO min values associated with the
+performance of each input are shown in Table III. The baseline
+median accuracies for I1, for ground, ceiling, and wall, are
+81.04%, 74.35%, and 75.51%, respectively. In Fig. 6(b), as IMU
+data, EKF error, and/or information-based inputs are introduced,
+the median accuracy increases in all cases. However, each of
+the best median accuracies came from input with informationbased terms. For ground with I4 the accuracy is 93.35%; for
+ceiling with I6 the accuracy is 89.22%; and for wall with I5
+the accuracy is 90.67%. The ASO results in Table III show that
+for each of these DNN configurations, the prediction accuracy
+performance is statistically significant over DNNs using the
+other inputs. Furthermore, when input with information-based
+terms (I4-I6) is used, the obstacle distance prediction accuracy
+IQR was reduced on average by 6.96%, 9.84%, and ≈ 0.00%,
+for the ground, ceiling, and wall cases, respectively, compared
+to the IQR achieved by the baseline DNNs. This reduced range
+of the prediction accuracy leads to increased repeatability of
+the DNN training process. For the IQR range of the DNNs
+using non-information-based inputs (I1-I3), the wall distance
+accuracy IQR on average is 9.87% lower than the ground and
+ceiling distance accuracy IQR. This difference is equivalent
+to the largest reduction of IQR achieved by either the ground
+or ceiling DNNs when the inputs I4-I6 were used. This may
+explain why adding information-based inputs failed to result in
+
+Fig. 7. Multiple obstacle configurations and trajectories for (a) ground,
+(c) ceiling, (e) and walls. DNN distance prediction accuracies versus zone for (b)
+ground, (d) ceiling, and (f) wall. (g) Combined prediction accuracy versus input
+configuration. (h) Median percent change from the training accuracy versus zone
+and input configuration.
+any substantial IQR decrease for the wall detection DNNs as the
+baseline accuracy estimate performance was already far more
+repeatable.
+D. Generalization
+The trained DNNs associated with inputs I1, I3, I4, I5, and
+I6 were subjected to multiple obstacles as shown in Fig. 7(a),
+(c), and (e) to test their ability to generalize. These inputs
+were chosen because they achieved the most accurate obstacle
+distance estimation from the previous experiment. For each
+trajectory, 10 trials were conducted, each trial lasted approximately 4.5 minutes. The accuracy results are shown in Fig. 7(b),
+(d), and (f), and divided into zones, where Zone 1, 3, and 5
+mimic the trained behavior but the position relative to the edges
+of the obstacle changes. Zones 2 and 4 are regions where the
+IPE is near-constant and strongly felt, while Zone 6 and 7 are
+areas where the robot transitions from strong IPE to weak IPE,
+or vice versa. Finally, Zone 8 and 9 combine motion in both
+perpendicular and horizontal motion relative to the obstacles,
+with the first is in front of the obstacles and the latter is beyond
+the obstacle. Many of the zones include movements that are not
+captured within the training data sets.
+For all cases, the results show the DNNs using informationbased inputs (I4, I5, or I6) achieved a higher median accuracy
+than the baseline case and, with the exception of the wall
+case, also resulted in a lower accuracy spread. The average
+decrease in the median accuracy for ground, ceiling, and wall is
+1.41%, 9.68%, and 11.2%, respectively. The ground detection,
+which resulted in the highest median training accuracies, also
+proved to be the most robust when the environment changes.
+Similarly, wall detection had the lowest median training accuracy and was shown to be the most sensitive to environmental
+changes.
+Finally, the combined results for each zone and input configuration are shown in Fig. 7(g) and (h). The information-based
+input I4, I5, and I6 are grouped. In general, information-based
+inputs generalized better to new environments within the training sets. However, when the robot operated very close to the
+obstacles, input I1 that captures thrust or torque through motor
+inputs performed similarly or better than using informationbased inputs in Zone 2 and 4. These zones show that the IPE
+is relatively strong; therefore, the motor inputs are sufficient
+to accurately estimate obstacle proximity. When the IPE is
+weaker, additional input terms are needed to deal with low
+signal-to-noise ratio and measurement uncertainty.
+VII. COLLISION AVOIDANCE DEMONSTRATIONS
+The DNN obstacle distance estimation is used as a feedback
+signal for closed-loop collision avoidance. The control structure
+is shown in Fig. 3, where the outer loop, in the absence of
+obstacles, generates attitude and thrust setpoint [φd, θd, ψd, Td]
+to track a goal xg position. When nearby obstacles are present,
+the DNN output augments the setpoint signal to the robot,
+enabling it to avoid the obstacle. As shown in Fig. 3, each DNN
+produces a distance estimate ˆdg, ˆdc, or ˆdw, for ground, ceiling,
+or wall, respectively. The in-proximity adjustment process then
+determines the intensity with which the setpoint is modified to
+avoid the obstacle. The adjustment mimics potential field (PF)
+through a linearly increasing piecewise function based on the
+predicted distance to an obstacle ˆdo:
+vo =
+⎧
+⎪⎨
+⎪⎩
+βo(ro + so) ˆdo < ro
+βo(ro + so − ˆdo) ro ≤ ˆdo ≤ (ro + so)
+0 ˆdo > (ro + so)
+(15)
+Here, vo,(x,y,z) is the resultant velocity that affects the next
+desired position, while ro and so are threshold distances and
+βo is a scaling factor that changes the maximum intensity of the
+PF. The closer the estimated distance, the stronger the effect of
+the PF to repel the robot away from the obstacle.
+The collision-avoidance scheme is first applied to avoid
+ground, ceiling, and wall obstacles as shown in Fig. 8(a), (b),
+and (c), respectively. First, the robot begins at xs and moves
+toward the goal position xg, with an attractive PF while repelling
+away from any DNN-detected obstacles. Next, the obstacles are
+removed and the same algorithm is run, where the robot again
+traverses between the start and goal positions as shown by the
+red trajectory. The results in Fig. 8(a)–(c) demonstrate successful
+collision avoidance.
+Finally, the demonstration in Fig. 8(d) shows that the robot,
+running the same collision avoidance scheme with simultaneous IGE, ICE, and IWE estimation (running at 12.5 Hz), can
+traverse a more complex environment that includes a ramp
+with a level platform, connected to a wall feature, followed
+by a ceiling obstacle. These features were not part of the
+training data set. The demonstration utilizes two goal positions
+(see Fig. 8(d)), xg,1 and xg,2, where the transition between
+them occurs when the robot’s x − y planar position error from
+the first goal decreases below a threshold distance, given by√(x − xg,x)2 + (y − xg,y)2 < 0.03 m. As shown in Fig. 8(d),
+the robot starts at the bottom of the ramp, detects the ramp feature
+and traverse up the ramp without collision. At the top of the
+ramp, it detects the ground and wall features and traverses around
+towards the goal. As it moves to the goal, it detects and avoids
+the ceiling. Running the same algorithm without obstacles the
+robot traverses from the start location directly to Goal 1, then
+directly to Goal 2 as shown in Fig. 8(e).
+
+Fig. 8. Collision avoidance using DNN distance estimation as feedback:
+(a) ground (b) ceiling, and (c) wall features. No-obstacle trajectory in red
+and collision-avoidance trajectory in blue. (d) Time-evolving snapshots for
+simultaneous IGE, ICE, and IWE collision avoidance. (e) Behavior without
+obstacles.
+VIII. CONCLUSION
+Simulations and physical experimental results demonstrated
+the ability to use information-based supervised learning to
+process onboard motor commands and IMU signals to estimate the distance of the ground, ceiling, and wall. Reliable
+obstacle detection with a median proximity estimation accuracy
+of 93.35%, 89.22%, and 90.67% for the ground, ceiling, and
+walls, respectively, was achieved. Demonstrations showed the
+successful detection and avoidance of nearby obstacles in a 3D
+environment using this new form of “sensing”. This method,
+while effective, is currently limited to slow to moderate vehicle
+movements to ensure limited angular offset relative to obstacle
+surfaces. As the vehicle speed and body angle offset increase,
+the IPEs manifest differently. Accounting for these changes and
+enabling greater travel speeds for IPE-based collision avoidance
+remains an area for future work.
+REFERENCES
+[1] A. Matus-Vargas, G. Rodriguez-Gomez, and J. Martinez-Carranza,
+“Ground effect on rotorcraft unmanned aerial vehicles: A review,” Intell.
+Serv. Robot., vol. 14, no. 1, pp. 99–118, Mar. 2021.
+[2] D. J. Carter, L. Bouchard, and D. B. Quinn, “Influence of the ground,
+ceiling, and sidewall on micro-quadrotors,” AIAA J., vol. 59, no. 4,
+pp. 1398–1405, Apr. 2021.
+[3] J. N. Yasin, S. A. S. Mohamed, M.-H. Haghbayan, J. Heikkonen, H. Tenhunen, and J. Plosila, “Unmanned aerial vehicles (UAVs): Collision avoidance systems and approaches,” IEEE Access, vol. 8, pp. 105139–105155,
+Jun. 2020.
+[4] J. W. Starr and B. Y. Lattimer, “Evaluation of navigation sensors in
+fire smoke environments,” Fire Techn., vol. 50, no. 6, pp. 1459–1481,
+Nov. 2014.
+[5] X. He and K. K. Leang, “Quasi-steady in-ground-effect model for single
+and multirotor aerial vehicles,” AIAA J., vol. 58, no. 12, pp. 5318–5331,
+Dec. 2020.
+[6] S. A. Conyers, “Empirical evaluation of ground, ceiling, and wall effect
+for small-scale rotorcraft,” Ph.D. dissertation, Univ. Denver, Denver, CO,
+USA, 2019.
+[7] I. Franzetti, R. Parin, E. Capello, M. J. Rutherford, and K. P. Valavanis, “Ground, ceiling and wall effect evaluation of small quadcopters in
+pressure-controlled environments,” J. Int. Robotic Syst., vol. 110, no. 3,
+2024, Art. no. 125.
+[8] X. He, G. Kou, M. Calaf, and K. K. Leang, “In-ground-effect modeling
+and nonlinear-disturbance observer for multirotor unmanned aerial vehicle
+control,” J. Dynamic Syst., Meas., Control., vol. 141, no. 7, Jul. 2019, Art.
+no. 071013.
+[9] D. Lee, A. Awan, S. Kim, and H. J. Kim, “Adaptive control for a VTOL
+UAV operating near a wall,” in Proc. AIAA Guid., Navigation, Control
+Conf., Sep. 2012, Paper No. 4835.
+[10] C. Powers, D. Mellinger, A. Kushleyev, B. Kothmann, and V. Kumar, Influence of Aerodynamics and Proximity Effects in Quadrotor Flight. Cham,
+Switzerland: Springer International Publishing, 2013.
+[11] S. Gao, C. D. Franco, D. Carter, D. Quinn, and N. Bezzo, “Exploiting
+ground and ceiling effects on autonomous UAV motion planning,” in Proc.
+Int. Conf. Unmanned Aircr. Syst., 2019, pp. 768–777.
+[12] C. D. McKinnon and A. P. Schoellig, “Estimating and reacting to forces
+and torques resulting from common aerodynamic disturbances acting on
+quadrotors,” Robot. Auton. Syst., vol. 123, Jan. 2020, Art. no. 103314.
+[13] G. van Dam and E.-J. Van Kampen, “Obstacle avoidance for quadrotors
+using reinforcement learning and obstacle-airflow interactions,” in Proc.
+AIAA Scitech 2020 Forum, Conf. Proc., Jan. 2020, p. 2249, Paper No.
+2249.
+[14] R. Ding, S. Bai, K. Dong, and P. Chirarattananon, “Aerodynamic effect
+for collision-free reactive navigation of a small quadcopter,” npj Robot.,
+vol. 1, no. 1, Oct. 2023, Art. no. 2.
+[15] I. Cheeseman and W. Bennett, “The effect of the ground on a helicopter
+rotor in forward flight,” Techn. Rep. 3021, Aeron. Res. Council, 1955.
+[16] S. A. Conyers, M. J. Rutherford, and K. P. Valavanis, “An empirical
+evaluation of ground effect for small-scale rotorcraft,” in Proc. IEEE Int.
+Conf. Robot. Automat., 2018, pp. 1244–1250.
+[17] S. A. Conyers, M. J. Rutherford, and K. P. Valavanis, “An empirical
+evaluation of ceiling effect for small-scale rotorcraft,” in Proc. IEEE Int.
+Conf. Unman. Aircr. Syst., 2018, pp. 243–249.
+[18] L. Yiliang, K. Zi, L. Huadong, G. Yuzhe, L. Daochun, and Z. Shiwei,
+“Analysis and modeling of the aerodynamic ceiling effect on small-scale
+propellers with tilted angles,” Aerosp. Sci. Technol., vol. 147, Apr. 2024,
+Art. no. 109038.
+[19] H. Li et al., “Numerical analysis on the ducted propeller aerodynamics
+in sidewall-ground effect,” Phys. Fluids, vol. 36, no. 12, Dec. 2024, Art.
+no. 125148.
+[20] C. E. Shannon, “A mathematical theory of communication,” Bell System
+Tech. J., vol. 27, no. 3, pp. 379–423, Jul. 1948.
+[21] R. W. Beard, “Quadrotor dynamics and control rev. 0.1,” Brigham Young
+Univ., Faculty Publications, vol. 19, no. 3, pp. 46–56, 2008, Paper No.
+1325.
+[22] D. Ulmer, C. Hardmeier, and J. Frellsen, “Deep-significance: Easy and
+meaningful significance testing in the age of neural networks,” in Proc.
+Int. Conf. on Learn. Rep. [ML Eval. Standards Workshop], Apr. 2022.
+[23] M. W. Mueller, M. Hehn, and R. D’Andrea, “Covariance correction step
+for Kalman filtering with an attitude,” J. Guidance, Control, Dyn., vol. 40,
+no. 9, pp. 2301–2306, Sep. 2017.
+[24] F. Gustafsson, “Determining the initial states in forward-backward filtering,” IEEE Trans. Signal Proc., vol. 44, no. 4, pp. 988–992, Apr. 1996.

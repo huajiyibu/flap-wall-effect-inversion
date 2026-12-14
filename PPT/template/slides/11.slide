@@ -1,0 +1,125 @@
+<Slide style={{
+    position: 'relative',
+    overflow: 'hidden',
+    backgroundImage: "url('pptx:\ppt\media\image3.jpeg/uibunk')",
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    width: 1280.5000524934383,
+    height: 720
+}}>
+    {/* template-source: slides/11.slide */}
+    {/* 形状 */}
+    <Shape id="000082"  preset="rect" background={{"color":"#0F3D68"}} ln={{"egLineFillProperties":{"noFill":true}}} prstGeom={{"prst":5}} style={{ position: 'absolute', left: 1216, top: 670, width: 52, height: 42, background: '#0F3D68' }} />
+
+    {/* 文本框 */}
+    <Shape id="000083"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} style={{ position: 'absolute', left: 1219, top: 673, width: 46, height: 36 }} />
+
+    {/* 形状 */}
+    <Shape id="000086"  preset="rect" background={{"color":"#0F3D68"}} ln={{"egLineFillProperties":{"noFill":true}}} prstGeom={{"prst":5}} style={{ position: 'absolute', left: 0, top: 705, width: 1281, height: 15, background: '#0F3D68' }} />
+    {/* 文本框 */}
+    <Shape id="000587"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"wrap":1,"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"2.2 ","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"en-US","altLang":"zh-CN","sz":3000,"b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}},
+        {"r":{"t":"研究思路","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","sz":3000,"b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 106, top: 19, width: 254, height: 58, display: 'flex' }} />
+
+    {/* 形状 */}
+    <Shape id="000588"  background={{"color":"#113E6A"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 45, top: 23, width: 50, height: 59, background: '#113E6A', clipPath: 'path("M0.209 0.648 C0.267 0.648, 0.319 0.667, 0.357 0.699, L0.678 0.483 C0.667 0.465, 0.662 0.445, 0.662 0.424, C0.662 0.398, 0.669 0.374, 0.683 0.354, L0.470 0.203 C0.446 0.222, 0.413 0.233, 0.378 0.233, C0.301 0.233, 0.239 0.181, 0.239 0.116, C0.239 0.053, 0.301 0.000, 0.378 0.000, C0.453 0.000, 0.516 0.053, 0.516 0.116, C0.516 0.134, 0.510 0.151, 0.503 0.166, L0.718 0.319 C0.747 0.295, 0.787 0.282, 0.831 0.282, C0.923 0.282, 1.000 0.345, 1.000 0.424, C1.000 0.502, 0.923 0.567, 0.831 0.567, C0.782 0.567, 0.739 0.549, 0.707 0.521, L0.390 0.736 C0.408 0.761, 0.418 0.791, 0.418 0.824, C0.418 0.921, 0.324 1.000, 0.209 1.000, C0.094 1.000, 0.000 0.921, 0.000 0.824, C0.000 0.727, 0.094 0.648, 0.209 0.648, Z")' }} />
+
+    {/* 形状 */}
+    <Shape id="000589"  background={{"color":"#292929"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 1044, top: 247, width: 96, height: 277, background: '#292929', clipPath: 'path("M1.000 0.348 L1.000 0.652 L0.000 1.000 L0.000 0.000 L1.000 0.348 Z")' }} />
+
+    {/* 形状 */}
+    <Shape id="00058a"  background={{"color":"#113E6A"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 101, top: 410, width: 1039, height: 131, background: '#113E6A', clipPath: 'path("M0.043 0.131 L1.000 0.131 L0.907 0.869 L0.043 0.869 L0.043 1.000 L0.021 0.750 L0.000 0.500 L0.021 0.250 L0.043 0.000 L0.043 0.131 Z")' }} />
+
+    {/* 形状 */}
+    <Shape id="00058b"  background={{"color":"#113E6A"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 102, top: 247, width: 1038, height: 96, background: '#113E6A', clipPath: 'path("M0.000 0.000 L0.907 0.000 L1.000 1.000 L0.000 1.000 L0.046 0.500 L0.000 0.000 Z")' }} />
+
+    {/* 形状 */}
+    <Shape id="00058c"  preset="ellipse" background={{"color":"#FFFFFF"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":35}} txBody={{"bodyPr":{"anchor":1},"p":[
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"1","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"009EB0"}}},"lang":"en-US","altLang":"zh-CN","sz":2000,"b":true,"latin":{"typeface":"Arial","panose":"020B0604020202020204","pitchFamily":34,"charset":0},"ea":{"typeface":"宋体","panose":"02010600030101010101","pitchFamily":2,"charset":-122}}}}
+      ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"009EB0"}}},"lang":"zh-CN","altLang":"en-US","sz":2000,"b":true}}
+    ]}} style={{ position: 'absolute', left: 240, top: 268, width: 53, height: 53, background: '#FFFFFF', display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="00058d"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"pPr":{"algn":4},"egTextRun":[
+        {"r":{"t":"亮亮图文旗舰店","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","sz":1600,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]},
+      {"pPr":{"algn":4},"egTextRun":[
+        {"r":{"t":"https://liangliangtuwen.tmall.com","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"en-US","altLang":"zh-CN","sz":1600,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 172, top: 108, width: 202, height: 87, display: 'flex' }} />
+
+    {/* 形状 */}
+    <Shape id="00058e"  preset="ellipse" background={{"color":"#FFFFFF"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":35}} txBody={{"bodyPr":{"anchor":1},"p":[
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"2","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"009EB0"}}},"lang":"en-US","altLang":"zh-CN","sz":2000,"b":true,"latin":{"typeface":"Arial","panose":"020B0604020202020204","pitchFamily":34,"charset":0},"ea":{"typeface":"宋体","panose":"02010600030101010101","pitchFamily":2,"charset":-122}}}}
+      ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"009EB0"}}},"lang":"zh-CN","altLang":"en-US","sz":2000,"b":true}}
+    ]}} style={{ position: 'absolute', left: 545, top: 268, width: 54, height: 53, background: '#FFFFFF', display: 'flex' }} />
+
+    {/* 形状 */}
+    <Shape id="00058f"  preset="ellipse" background={{"color":"#FFFFFF"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":35}} txBody={{"bodyPr":{"anchor":1},"p":[
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"3","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"009EB0"}}},"lang":"en-US","altLang":"zh-CN","sz":2000,"b":true,"latin":{"typeface":"Arial","panose":"020B0604020202020204","pitchFamily":34,"charset":0},"ea":{"typeface":"宋体","panose":"02010600030101010101","pitchFamily":2,"charset":-122}}}}
+      ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"009EB0"}}},"lang":"zh-CN","altLang":"en-US","sz":2000,"b":true}}
+    ]}} style={{ position: 'absolute', left: 858, top: 268, width: 54, height: 53, background: '#FFFFFF', display: 'flex' }} />
+
+    {/* 形状 */}
+    <Shape id="000590"  preset="ellipse" background={{"color":"#FFFFFF"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":35}} txBody={{"bodyPr":{"anchor":1},"p":[
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"6","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"009EB0"}}},"lang":"en-US","altLang":"zh-CN","sz":2000,"b":true,"latin":{"typeface":"Arial","panose":"020B0604020202020204","pitchFamily":34,"charset":0},"ea":{"typeface":"宋体","panose":"02010600030101010101","pitchFamily":2,"charset":-122}}}}
+      ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"009EB0"}}},"lang":"zh-CN","altLang":"en-US","sz":2000,"b":true}}
+    ]}} style={{ position: 'absolute', left: 240, top: 449, width: 53, height: 53, background: '#FFFFFF', display: 'flex' }} />
+
+    {/* 形状 */}
+    <Shape id="000591"  preset="ellipse" background={{"color":"#FFFFFF"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":35}} txBody={{"bodyPr":{"anchor":1},"p":[
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"5","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"009EB0"}}},"lang":"en-US","altLang":"zh-CN","sz":2000,"b":true,"latin":{"typeface":"Arial","panose":"020B0604020202020204","pitchFamily":34,"charset":0},"ea":{"typeface":"宋体","panose":"02010600030101010101","pitchFamily":2,"charset":-122}}}}
+      ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"009EB0"}}},"lang":"zh-CN","altLang":"en-US","sz":2000,"b":true}}
+    ]}} style={{ position: 'absolute', left: 545, top: 449, width: 54, height: 53, background: '#FFFFFF', display: 'flex' }} />
+
+    {/* 形状 */}
+    <Shape id="000592"  preset="ellipse" background={{"color":"#FFFFFF"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":35}} txBody={{"bodyPr":{"anchor":1},"p":[
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"4","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"009EB0"}}},"lang":"en-US","altLang":"zh-CN","sz":2000,"b":true,"latin":{"typeface":"Arial","panose":"020B0604020202020204","pitchFamily":34,"charset":0},"ea":{"typeface":"宋体","panose":"02010600030101010101","pitchFamily":2,"charset":-122}}}}
+      ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"009EB0"}}},"lang":"zh-CN","altLang":"en-US","sz":2000,"b":true}}
+    ]}} style={{ position: 'absolute', left: 858, top: 449, width: 54, height: 53, background: '#FFFFFF', display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="000593"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"pPr":{"algn":4},"egTextRun":[
+        {"r":{"t":"请输入您的文字请输入您的文字请输入您的文字请输入您的文字请输入您的文字","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","sz":1600,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 471, top: 108, width: 202, height: 139, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="000594"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"pPr":{"algn":4},"egTextRun":[
+        {"r":{"t":"请输入您的文字请输入您的文字请输入您的文字请输入您的文字请输入您的文字","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","sz":1600,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 784, top: 108, width: 202, height: 139, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="000595"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"pPr":{"algn":4},"egTextRun":[
+        {"r":{"t":"请输入您的文字请输入您的文字请输入您的文字请输入您的文字请输入您的文字","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","sz":1600,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 172, top: 541, width: 202, height: 139, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="000596"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"pPr":{"algn":4},"egTextRun":[
+        {"r":{"t":"请输入您的文字请输入您的文字请输入您的文字请输入您的文字请输入您的文字","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","sz":1600,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 471, top: 541, width: 202, height: 139, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="000597"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"pPr":{"algn":4},"egTextRun":[
+        {"r":{"t":"请输入您的文字请输入您的文字请输入您的文字请输入您的文字请输入您的文字","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","sz":1600,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 784, top: 541, width: 202, height: 139, display: 'flex' }} />
+</Slide>

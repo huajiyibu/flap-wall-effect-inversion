@@ -1,0 +1,59 @@
+<Slide style={{ position: 'relative', overflow: 'hidden' }}>
+
+    {/* ---------- 页眉 ---------- */}
+    <Shape id="hdr1" background={{"color":"#004C54"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 45, top: 23, width: 50, height: 59, background: '#004C54', clipPath: 'path("M0.209 0.648 C0.267 0.648, 0.319 0.667, 0.357 0.699, L0.678 0.483 C0.667 0.465, 0.662 0.445, 0.662 0.424, C0.662 0.398, 0.669 0.374, 0.683 0.354, L0.470 0.203 C0.446 0.222, 0.413 0.233, 0.378 0.233, C0.301 0.233, 0.239 0.181, 0.239 0.116, C0.239 0.053, 0.301 0.000, 0.378 0.000, C0.453 0.000, 0.516 0.053, 0.516 0.116, C0.516 0.134, 0.510 0.151, 0.503 0.166, L0.718 0.319 C0.747 0.295, 0.787 0.282, 0.831 0.282, C0.923 0.282, 1.000 0.345, 1.000 0.424, C1.000 0.502, 0.923 0.567, 0.831 0.567, C0.782 0.567, 0.739 0.549, 0.707 0.521, L0.390 0.736 C0.408 0.761, 0.418 0.791, 0.418 0.824, C0.418 0.921, 0.324 1.000, 0.209 1.000, C0.094 1.000, 0.000 0.921, 0.000 0.824, C0.000 0.727, 0.094 0.648, 0.209 0.648, Z")' }} />
+
+    <Text style={{ position: 'absolute', left: 106, top: 20, width: 620, fontSize: 30, fontWeight: 'bold', color: '#292929' }}>3.3 四组对照</Text>
+    <Text style={{ position: 'absolute', left: 120, top: 94, width: 1040, fontSize: 14, color: '#5A6672' }}>
+        除输入构造外，同一批数据、同一划分、同一网络结构、同一训练轮数。
+    </Text>
+
+    {/* ---------- 表头 ---------- */}
+    <Box style={{ position: 'absolute', left: 120, top: 138, width: 1040, height: 46, background: '#0F3D68', flexDirection: 'row', alignItems: 'center' }}>
+        <Box style={{ width: 150, paddingLeft: 20 }}><Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF' }}>组</Text></Box>
+        <Box style={{ width: 400 }}><Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF' }}>输入构造</Text></Box>
+        <Box style={{ width: 80 }}><Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>维数</Text></Box>
+        <Box style={{ width: 410 }}><Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF' }}>说明</Text></Box>
+    </Box>
+
+    {/* ---------- A ---------- */}
+    <Box style={{ position: 'absolute', left: 120, top: 184, width: 1040, height: 66, background: '#FFFFFF', flexDirection: 'row', alignItems: 'center', borderBottom: '1px solid #DCE2E8' }}>
+        <Box style={{ width: 150, paddingLeft: 20 }}><Text style={{ fontSize: 15, color: '#292929' }}><span style={{ fontWeight: 'bold', color: '#0F3D68' }}>A</span>　原始相位波形</Text></Box>
+        <Box style={{ width: 400 }}><Text style={{ fontSize: 14, color: '#333333' }}>c(φ) 64 维 + 4 标量</Text></Box>
+        <Box style={{ width: 80 }}><Text style={{ fontSize: 15, color: '#292929', textAlign: 'center' }}>68</Text></Box>
+        <Box style={{ width: 410 }}><Text style={{ fontSize: 14, color: '#333333' }}>不设基线，交给网络自己学</Text></Box>
+    </Box>
+
+    {/* ---------- B ---------- */}
+    <Box style={{ position: 'absolute', left: 120, top: 250, width: 1040, height: 66, background: '#E3E9EF', flexDirection: 'row', alignItems: 'center', borderBottom: '1px solid #DCE2E8' }}>
+        <Box style={{ width: 150, paddingLeft: 20 }}><Text style={{ fontSize: 15, color: '#292929' }}><span style={{ fontWeight: 'bold', color: '#0F3D68' }}>B</span>　相位比值</Text></Box>
+        <Box style={{ width: 400 }}><Text style={{ fontSize: 14, color: '#333333' }}>c(φ) / b(φ) 64 维 + 4 标量</Text></Box>
+        <Box style={{ width: 80 }}><Text style={{ fontSize: 15, color: '#292929', textAlign: 'center' }}>68</Text></Box>
+        <Box style={{ width: 410 }}><Text style={{ fontSize: 14, color: '#333333' }}>物理基线，线性偏离，保符号</Text></Box>
+    </Box>
+
+    {/* ---------- C ---------- */}
+    <Box style={{ position: 'absolute', left: 120, top: 316, width: 1040, height: 66, background: '#FFFFFF', flexDirection: 'row', alignItems: 'center', borderBottom: '1px solid #DCE2E8' }}>
+        <Box style={{ width: 150, paddingLeft: 20 }}><Text style={{ fontSize: 15, color: '#292929' }}><span style={{ fontWeight: 'bold', color: '#0F3D68' }}>C</span>　信息项</Text></Box>
+        <Box style={{ width: 400 }}><Text style={{ fontSize: 14, color: '#333333' }}>I(φ) 64 维 + 4 标量</Text></Box>
+        <Box style={{ width: 80 }}><Text style={{ fontSize: 15, color: '#292929', textAlign: 'center' }}>68</Text></Box>
+        <Box style={{ width: 410 }}><Text style={{ fontSize: 14, color: '#333333' }}>统计基线，平方偏离，丢符号</Text></Box>
+    </Box>
+
+    {/* ---------- D ---------- */}
+    <Box style={{ position: 'absolute', left: 120, top: 382, width: 1040, height: 66, background: '#E3E9EF', flexDirection: 'row', alignItems: 'center', borderBottom: '1px solid #DCE2E8' }}>
+        <Box style={{ width: 150, paddingLeft: 20 }}><Text style={{ fontSize: 15, color: '#292929' }}><span style={{ fontWeight: 'bold', color: '#0F3D68' }}>D</span>　无相位</Text></Box>
+        <Box style={{ width: 400 }}><Text style={{ fontSize: 14, color: '#333333' }}>仅 4 个窗口标量，不含相位</Text></Box>
+        <Box style={{ width: 80 }}><Text style={{ fontSize: 15, color: '#292929', textAlign: 'center' }}>4</Text></Box>
+        <Box style={{ width: 410 }}><Text style={{ fontSize: 14, color: '#333333' }}>对照：相位波形到底有没有用</Text></Box>
+    </Box>
+
+    {/* ---------- 判据 ---------- */}
+    <Box style={{ position: 'absolute', left: 120, top: 486, width: 1040, height: 142, background: '#E7ECF1', borderLeft: '5px solid #0F3D68', paddingLeft: 20, paddingTop: 14, flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#0F3D68' }}>判据</Text>
+        <Text style={{ fontSize: 14.5, color: '#333333', lineHeight: 1.5 }}>B 或 C 明显优于 A　→　「把基线外置」有价值，本课题的方法贡献成立</Text>
+        <Text style={{ fontSize: 14.5, color: '#333333', lineHeight: 1.5 }}>B 与 C 的差距　→　决定用物理基线还是统计基线</Text>
+        <Text style={{ fontSize: 14.5, color: '#333333', lineHeight: 1.5 }}>D 与其余接近　→　相位波形没带来额外信息，第三章可以整体简化</Text>
+    </Box>
+
+</Slide>

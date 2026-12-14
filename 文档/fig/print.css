@@ -1,0 +1,91 @@
+@page {
+  size: A4;
+  margin: 16mm 15mm;
+}
+
+body {
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.7;
+  color: #14191f;
+}
+
+h1 {
+  font-size: 17pt;
+  color: #12273a;
+  border-bottom: 2px solid #2f4b66;
+  padding-bottom: 4px;
+  margin: 20px 0 10px;
+  page-break-after: avoid;
+}
+
+h2 {
+  font-size: 13pt;
+  color: #1d3557;
+  margin: 16px 0 6px;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 6px 0;
+  text-align: justify;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 9.5pt;
+  margin: 10px 0;
+}
+
+th,
+td {
+  border: 1px solid #9aa7b4;
+  padding: 4px 7px;
+  vertical-align: middle;
+}
+
+th {
+  background: #2f4b66;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+tr {
+  page-break-inside: avoid;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  margin: 10px auto;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #d6dde4;
+  margin: 16px 0;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9pt;
+  background: #f2f5f9;
+  padding: 0 3px;
+}
+
+blockquote {
+  border-left: 3px solid #9aa7b4;
+  margin: 8px 0;
+  padding: 2px 12px;
+  color: #4a5c6b;
+}
+
+math {
+  font-size: 10.5pt;
+}
+
+.display.math,
+p:has(> math) {
+  text-align: center;
+}

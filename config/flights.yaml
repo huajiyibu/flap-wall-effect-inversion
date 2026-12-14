@@ -1,0 +1,44 @@
+# 扑翼壁面效应反演 · 数据处理配置
+#
+# 运行环境：本机全局 Python 3.13（py -3.13），依赖见 requirements.txt。
+# 所有长度单位为 mm，时间为 s，角度以度输出。
+
+sessions:
+  - name: 20261214
+    mocap_dir: data/raw/20261214/mocap
+    fc_dir: data/raw/20261214/flight_controller
+    # 飞控文件名前缀 与 动捕文件名中的架次号 的对应：飞控 "1-<k>-..." <-> 动捕 "fly_<k>-..."
+    # 其它前缀（如上午测试 0-x）没有对应的动捕数据，自动排除
+    fc_flight_prefix: "1-"
+    # 例外对应：动捕 fly_k 使用的飞控文件架次号。fly_8 与 fly_9 共用飞控文件 1-8（静止标定，文件名注明“动捕8-9”）
+    fc_overrides:
+      9: 8
+
+# 板面：由每个架次自己的 *-plane-*.trc 中 5 个静止点拟合
+board:
+  fit_per_flight: true
+
+# 动捕缺失门控。不通过的架次整条不处理，原因写入门控报告。
+gates:
+  # 含缺失的帧占总帧数的比例上限
+  max_missing_frame_ratio: 0.10
+  # 处于“连续多帧缺失段”（长度 >= 2 帧）的帧占总帧数的比例上限
+  max_run_missing_ratio: 0.03
+  # 单个连续缺失段的帧数上限
+  max_missing_run_frames: 100
+  # 动捕时间戳断档上限
+  max_timestamp_gap_s: 1.0
+
+# 缺失补全
+gap_fill:
+  # 孤立的单帧缺失：取前后相邻两帧的平均
+  isolated: neighbor_mean
+  # 连续多帧缺失（门控允许范围内的）：待确认，暂定按前后两帧线性插值
+  run: linear
+
+# 裁剪：只保留实际飞行段。阈值为暂定值，待确认。
+crop:
+  # 机体离板面高度超过该值视为在飞
+  min_height_mm: 30
+  # 在飞状态至少持续这么久才算一段飞行
+  min_duration_s: 0.5

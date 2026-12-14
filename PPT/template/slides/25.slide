@@ -1,0 +1,121 @@
+<Slide style={{
+    position: 'relative',
+    overflow: 'hidden',
+    backgroundImage: "url('pptx:\ppt\media\image3.jpeg/uibunk')",
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    width: 1280.5000524934383,
+    height: 720
+}}>
+    {/* template-source: slides/25.slide */}
+    {/* 形状 */}
+    <Shape id="000082"  preset="rect" background={{"color":"#0F3D68"}} ln={{"egLineFillProperties":{"noFill":true}}} prstGeom={{"prst":5}} style={{ position: 'absolute', left: 1216, top: 670, width: 52, height: 42, background: '#0F3D68' }} />
+
+    {/* 文本框 */}
+    <Shape id="000083"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} style={{ position: 'absolute', left: 1219, top: 673, width: 46, height: 36 }} />
+
+    {/* 形状 */}
+    <Shape id="000086"  preset="rect" background={{"color":"#0F3D68"}} ln={{"egLineFillProperties":{"noFill":true}}} prstGeom={{"prst":5}} style={{ position: 'absolute', left: 0, top: 705, width: 1281, height: 15, background: '#0F3D68' }} />
+    {/* 文本框 */}
+    <Shape id="000b4c"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"wrap":1,"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"5.3 ","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"en-US","altLang":"zh-CN","sz":3000,"b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}},
+        {"r":{"t":"相关建议","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","sz":3000,"b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 106, top: 19, width: 254, height: 58, display: 'flex' }} />
+
+    {/* 形状 */}
+    <Shape id="000b4d"  background={{"color":"#113E6A"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 45, top: 23, width: 50, height: 59, background: '#113E6A', clipPath: 'path("M0.209 0.648 C0.267 0.648, 0.319 0.667, 0.357 0.699, L0.678 0.483 C0.667 0.465, 0.662 0.445, 0.662 0.424, C0.662 0.398, 0.669 0.374, 0.683 0.354, L0.470 0.203 C0.446 0.222, 0.413 0.233, 0.378 0.233, C0.301 0.233, 0.239 0.181, 0.239 0.116, C0.239 0.053, 0.301 0.000, 0.378 0.000, C0.453 0.000, 0.516 0.053, 0.516 0.116, C0.516 0.134, 0.510 0.151, 0.503 0.166, L0.718 0.319 C0.747 0.295, 0.787 0.282, 0.831 0.282, C0.923 0.282, 1.000 0.345, 1.000 0.424, C1.000 0.502, 0.923 0.567, 0.831 0.567, C0.782 0.567, 0.739 0.549, 0.707 0.521, L0.390 0.736 C0.408 0.761, 0.418 0.791, 0.418 0.824, C0.418 0.921, 0.324 1.000, 0.209 1.000, C0.094 1.000, 0.000 0.921, 0.000 0.824, C0.000 0.727, 0.094 0.648, 0.209 0.648, Z")' }} />
+
+    {/* 文本框 */}
+    <Shape id="000b4e"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"这里可以添加主要内容这里可以添加主要内容这里可以添加主要内容这里可以添加主要内容","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 50, top: 167, width: 291, height: 126, display: 'flex' }} />
+
+    {/* 形状 */}
+    <Shape id="000b4f"  background={{"color":"#113E6A"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 378, top: 410, width: 256, height: 255, background: '#113E6A', clipPath: 'path("M1.000 0.506 C0.997 0.779, 0.774 1.000, 0.500 1.000, C0.224 1.000, 0.000 0.776, 0.000 0.500, C0.000 0.226, 0.221 0.003, 0.494 0.000, L0.500 0.000 L1.000 0.000 L1.000 0.500 L1.000 0.506 Z")' }} />
+
+    {/* 形状 */}
+    <Shape id="000b50"  background={{"color":"#006BBC"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 648, top: 410, width: 226, height: 226, background: '#006BBC', clipPath: 'path("M0.000 0.506 C0.003 0.780, 0.226 1.000, 0.500 1.000, C0.776 1.000, 1.000 0.776, 1.000 0.500, C1.000 0.226, 0.780 0.003, 0.507 0.000, L0.500 0.000 L0.000 0.000 L0.000 0.500 L0.000 0.506 Z")' }} />
+
+    {/* 形状 */}
+    <Shape id="000b51"  background={{"color":"#006BBC"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 344, top: 103, width: 289, height: 290, background: '#006BBC', clipPath: 'path("M1.000 0.494 C0.996 0.221, 0.774 0.000, 0.500 0.000, C0.224 0.000, 0.000 0.224, 0.000 0.500, C0.000 0.774, 0.221 0.996, 0.494 1.000, L0.500 1.000 L1.000 1.000 L1.000 0.500 L1.000 0.494 Z")' }} />
+
+    {/* 形状 */}
+    <Shape id="000b52"  background={{"color":"#113E6A"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 648, top: 137, width: 255, height: 256, background: '#113E6A', clipPath: 'path("M0.000 0.494 C0.003 0.220, 0.226 0.000, 0.500 0.000, C0.776 0.000, 1.000 0.224, 1.000 0.500, C1.000 0.774, 0.779 0.997, 0.506 1.000, L0.500 1.000 L0.000 1.000 L0.000 0.500 L0.000 0.494 Z")' }} />
+
+    {/* 形状 */}
+    <Shape id="000b53"  background={{"color":"#FFFFFF"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 657, top: 418, width: 58, height: 58, background: '#FFFFFF', clipPath: 'path("M0.130 0.501 C0.130 0.405, 0.147 0.337, 0.178 0.295, C0.210 0.252, 0.252 0.230, 0.305 0.230, C0.337 0.230, 0.366 0.238, 0.388 0.255, C0.411 0.271, 0.429 0.296, 0.441 0.329, C0.453 0.360, 0.460 0.408, 0.460 0.471, C0.460 0.581, 0.445 0.658, 0.414 0.703, C0.382 0.748, 0.340 0.770, 0.288 0.770, C0.251 0.770, 0.221 0.760, 0.197 0.738, C0.173 0.718, 0.155 0.688, 0.144 0.648, C0.136 0.618, 0.130 0.570, 0.130 0.501, Z M0.195 0.490 C0.195 0.592, 0.205 0.660, 0.226 0.699, C0.242 0.729, 0.267 0.744, 0.299 0.744, C0.329 0.744, 0.352 0.730, 0.367 0.701, C0.386 0.667, 0.396 0.601, 0.396 0.508, C0.396 0.408, 0.386 0.340, 0.366 0.304, C0.348 0.273, 0.323 0.258, 0.292 0.258, C0.262 0.258, 0.238 0.273, 0.221 0.303, C0.204 0.334, 0.195 0.396, 0.195 0.490, Z M0.601 0.763 L0.601 0.741 L0.641 0.738 C0.663 0.738, 0.677 0.736, 0.681 0.733, C0.685 0.730, 0.688 0.725, 0.689 0.716, C0.692 0.704, 0.695 0.679, 0.695 0.644, L0.695 0.625 C0.599 0.625, 0.532 0.626, 0.492 0.627, L0.485 0.605 C0.525 0.536, 0.558 0.481, 0.582 0.440, C0.607 0.399, 0.647 0.337, 0.700 0.255, C0.712 0.251, 0.730 0.244, 0.751 0.234, L0.762 0.238 C0.759 0.267, 0.759 0.318, 0.758 0.389, L0.758 0.578 C0.790 0.578, 0.818 0.577, 0.841 0.574, C0.840 0.585, 0.838 0.593, 0.838 0.597, C0.838 0.601, 0.840 0.611, 0.841 0.627, C0.815 0.626, 0.786 0.625, 0.758 0.625, C0.758 0.684, 0.760 0.718, 0.764 0.726, C0.768 0.733, 0.781 0.737, 0.803 0.738, L0.841 0.741 L0.841 0.763 C0.795 0.762, 0.755 0.760, 0.721 0.760, C0.708 0.760, 0.668 0.762, 0.601 0.763, Z M0.695 0.314 C0.640 0.392, 0.586 0.481, 0.534 0.578, C0.563 0.578, 0.588 0.579, 0.611 0.579, C0.632 0.579, 0.659 0.578, 0.695 0.578, L0.695 0.314 Z M0.500 0.000 C0.223 0.000, 0.000 0.223, 0.000 0.500, C0.000 0.775, 0.223 1.000, 0.500 1.000, C0.775 1.000, 1.000 0.775, 1.000 0.500, C1.000 0.223, 0.775 0.000, 0.500 0.000, Z M0.500 0.019 C0.234 0.019, 0.019 0.234, 0.019 0.500, C0.019 0.764, 0.234 0.979, 0.500 0.979, C0.764 0.979, 0.979 0.764, 0.979 0.500, C0.979 0.234, 0.764 0.019, 0.500 0.019, Z")' }} />
+
+    {/* 形状 */}
+    <Shape id="000b54"  background={{"color":"#FFFFFF"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 567, top: 418, width: 58, height: 58, background: '#FFFFFF', clipPath: 'path("M0.132 0.501 C0.132 0.405, 0.148 0.337, 0.179 0.295, C0.211 0.252, 0.253 0.230, 0.305 0.230, C0.338 0.230, 0.366 0.238, 0.389 0.255, C0.412 0.271, 0.429 0.296, 0.442 0.329, C0.455 0.360, 0.462 0.408, 0.462 0.471, C0.462 0.581, 0.445 0.658, 0.414 0.703, C0.382 0.748, 0.341 0.770, 0.288 0.770, C0.252 0.770, 0.222 0.760, 0.197 0.738, C0.174 0.718, 0.156 0.688, 0.145 0.648, C0.136 0.618, 0.132 0.570, 0.132 0.501, Z M0.196 0.490 C0.196 0.592, 0.207 0.660, 0.227 0.699, C0.244 0.729, 0.268 0.744, 0.300 0.744, C0.330 0.744, 0.352 0.730, 0.367 0.701, C0.388 0.667, 0.397 0.601, 0.397 0.508, C0.397 0.408, 0.386 0.340, 0.366 0.304, C0.348 0.273, 0.323 0.258, 0.292 0.258, C0.262 0.258, 0.238 0.273, 0.222 0.303, C0.204 0.334, 0.196 0.396, 0.196 0.490, Z M0.508 0.375 L0.529 0.285 C0.544 0.267, 0.563 0.253, 0.585 0.244, C0.605 0.236, 0.630 0.230, 0.658 0.230, C0.699 0.230, 0.732 0.241, 0.755 0.263, C0.779 0.284, 0.792 0.311, 0.792 0.342, C0.792 0.363, 0.786 0.382, 0.775 0.401, C0.766 0.419, 0.745 0.442, 0.712 0.468, C0.729 0.468, 0.745 0.471, 0.762 0.477, C0.785 0.486, 0.803 0.499, 0.814 0.516, C0.826 0.534, 0.832 0.555, 0.832 0.579, C0.832 0.629, 0.811 0.673, 0.768 0.711, C0.726 0.751, 0.675 0.770, 0.615 0.770, C0.600 0.770, 0.585 0.768, 0.570 0.766, C0.555 0.763, 0.540 0.758, 0.525 0.751, C0.521 0.722, 0.511 0.685, 0.496 0.641, L0.515 0.633 C0.532 0.668, 0.544 0.692, 0.553 0.703, C0.563 0.714, 0.575 0.722, 0.590 0.729, C0.605 0.736, 0.623 0.738, 0.645 0.738, C0.682 0.738, 0.711 0.727, 0.732 0.704, C0.752 0.682, 0.763 0.649, 0.763 0.608, C0.763 0.574, 0.753 0.547, 0.737 0.529, C0.719 0.510, 0.696 0.500, 0.667 0.500, C0.645 0.500, 0.622 0.505, 0.597 0.518, L0.592 0.515 L0.599 0.473 C0.612 0.474, 0.622 0.475, 0.627 0.475, C0.658 0.475, 0.682 0.466, 0.701 0.447, C0.721 0.427, 0.730 0.404, 0.730 0.374, C0.730 0.345, 0.722 0.323, 0.705 0.307, C0.689 0.290, 0.667 0.282, 0.640 0.282, C0.622 0.282, 0.605 0.286, 0.589 0.293, C0.573 0.301, 0.560 0.311, 0.552 0.321, C0.549 0.325, 0.545 0.334, 0.540 0.349, L0.532 0.375 L0.508 0.375 Z M0.500 0.000 C0.225 0.000, 0.000 0.223, 0.000 0.500, C0.000 0.775, 0.225 1.000, 0.500 1.000, C0.777 1.000, 1.000 0.775, 1.000 0.500, C1.000 0.223, 0.777 0.000, 0.500 0.000, Z M0.500 0.019 C0.236 0.019, 0.021 0.234, 0.021 0.500, C0.021 0.764, 0.236 0.979, 0.500 0.979, C0.766 0.979, 0.981 0.764, 0.981 0.500, C0.981 0.234, 0.766 0.019, 0.500 0.019, Z")' }} />
+
+    {/* 形状 */}
+    <Shape id="000b55"  background={{"color":"#FFFFFF"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 657, top: 326, width: 58, height: 58, background: '#FFFFFF', clipPath: 'path("M0.130 0.501 C0.130 0.407, 0.147 0.338, 0.178 0.296, C0.210 0.253, 0.252 0.232, 0.305 0.232, C0.337 0.232, 0.366 0.240, 0.388 0.256, C0.411 0.271, 0.429 0.296, 0.441 0.329, C0.453 0.362, 0.460 0.410, 0.460 0.473, C0.460 0.582, 0.445 0.659, 0.414 0.704, C0.382 0.749, 0.340 0.771, 0.288 0.771, C0.251 0.771, 0.221 0.760, 0.197 0.740, C0.173 0.718, 0.155 0.688, 0.144 0.649, C0.136 0.619, 0.130 0.570, 0.130 0.501, Z M0.195 0.492 C0.195 0.593, 0.205 0.662, 0.226 0.699, C0.242 0.730, 0.267 0.745, 0.299 0.745, C0.329 0.745, 0.352 0.730, 0.367 0.703, C0.386 0.667, 0.396 0.603, 0.396 0.510, C0.396 0.410, 0.386 0.341, 0.366 0.304, C0.348 0.274, 0.323 0.258, 0.292 0.258, C0.262 0.258, 0.238 0.274, 0.221 0.304, C0.204 0.334, 0.195 0.397, 0.195 0.492, Z M0.500 0.764 L0.500 0.744 L0.627 0.611 C0.675 0.560, 0.708 0.519, 0.725 0.488, C0.741 0.456, 0.749 0.427, 0.749 0.401, C0.749 0.367, 0.740 0.341, 0.721 0.321, C0.701 0.301, 0.675 0.292, 0.644 0.292, C0.623 0.292, 0.605 0.295, 0.588 0.303, C0.577 0.308, 0.567 0.315, 0.563 0.323, C0.558 0.330, 0.549 0.353, 0.540 0.392, L0.518 0.392 C0.525 0.344, 0.529 0.308, 0.530 0.288, C0.548 0.267, 0.568 0.253, 0.589 0.245, C0.611 0.236, 0.636 0.232, 0.662 0.232, C0.710 0.232, 0.748 0.245, 0.775 0.273, C0.804 0.299, 0.818 0.334, 0.818 0.378, C0.818 0.416, 0.805 0.453, 0.779 0.489, C0.755 0.526, 0.712 0.571, 0.652 0.627, L0.581 0.700 L0.715 0.700 C0.773 0.700, 0.815 0.699, 0.844 0.696, L0.848 0.699 C0.845 0.712, 0.844 0.722, 0.844 0.729, C0.844 0.733, 0.845 0.744, 0.848 0.762, L0.844 0.764 C0.795 0.762, 0.741 0.762, 0.681 0.762, C0.619 0.762, 0.559 0.762, 0.500 0.764, Z M0.500 0.000 C0.223 0.000, 0.000 0.225, 0.000 0.500, C0.000 0.777, 0.223 1.000, 0.500 1.000, C0.775 1.000, 1.000 0.777, 1.000 0.500, C1.000 0.225, 0.775 0.000, 0.500 0.000, Z M0.500 0.021 C0.234 0.021, 0.019 0.236, 0.019 0.500, C0.019 0.766, 0.234 0.981, 0.500 0.981, C0.764 0.981, 0.979 0.766, 0.979 0.500, C0.979 0.236, 0.764 0.021, 0.500 0.021, Z")' }} />
+
+    {/* 形状 */}
+    <Shape id="000b56"  background={{"color":"#FFFFFF"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 567, top: 326, width: 58, height: 58, background: '#FFFFFF', clipPath: 'path("M0.132 0.501 C0.132 0.407, 0.148 0.338, 0.179 0.296, C0.211 0.253, 0.253 0.232, 0.305 0.232, C0.338 0.232, 0.366 0.240, 0.389 0.256, C0.412 0.271, 0.430 0.296, 0.442 0.329, C0.455 0.362, 0.462 0.410, 0.462 0.473, C0.462 0.582, 0.445 0.659, 0.414 0.704, C0.382 0.749, 0.341 0.771, 0.288 0.771, C0.252 0.771, 0.222 0.760, 0.197 0.740, C0.174 0.718, 0.156 0.688, 0.145 0.649, C0.136 0.619, 0.132 0.570, 0.132 0.501, Z M0.196 0.492 C0.196 0.593, 0.207 0.662, 0.227 0.699, C0.244 0.730, 0.268 0.745, 0.300 0.745, C0.330 0.745, 0.352 0.730, 0.367 0.703, C0.388 0.667, 0.397 0.603, 0.397 0.510, C0.397 0.410, 0.386 0.341, 0.366 0.304, C0.348 0.274, 0.323 0.258, 0.292 0.258, C0.262 0.258, 0.238 0.274, 0.222 0.304, C0.204 0.334, 0.196 0.397, 0.196 0.492, Z M0.548 0.764 L0.548 0.740 L0.577 0.738 C0.610 0.738, 0.630 0.733, 0.636 0.725, C0.642 0.716, 0.645 0.682, 0.645 0.623, L0.648 0.419 C0.648 0.349, 0.648 0.312, 0.647 0.305, C0.645 0.301, 0.642 0.299, 0.640 0.299, C0.637 0.299, 0.632 0.301, 0.622 0.305, C0.581 0.323, 0.552 0.337, 0.537 0.345, C0.526 0.352, 0.519 0.355, 0.518 0.355, C0.514 0.355, 0.512 0.353, 0.512 0.349, L0.510 0.314 C0.586 0.290, 0.652 0.264, 0.707 0.236, L0.718 0.240 L0.716 0.282 L0.712 0.495 L0.710 0.640 C0.710 0.675, 0.712 0.699, 0.715 0.710, C0.718 0.721, 0.722 0.729, 0.729 0.733, C0.736 0.736, 0.751 0.738, 0.775 0.738, L0.810 0.740 L0.810 0.764 C0.748 0.762, 0.704 0.762, 0.678 0.762, C0.648 0.762, 0.605 0.762, 0.548 0.764, Z M0.500 0.000 C0.225 0.000, 0.000 0.225, 0.000 0.500, C0.000 0.777, 0.225 1.000, 0.500 1.000, C0.777 1.000, 1.000 0.777, 1.000 0.500, C1.000 0.225, 0.777 0.000, 0.500 0.000, Z M0.500 0.021 C0.236 0.021, 0.021 0.236, 0.021 0.500, C0.021 0.766, 0.236 0.981, 0.500 0.981, C0.766 0.981, 0.981 0.766, 0.981 0.500, C0.981 0.236, 0.766 0.021, 0.500 0.021, Z")' }} />
+
+    {/* 文本框 */}
+    <Shape id="000b57"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"这里可以添加主要内容这里可以添加主要内容这里可以添加主要内容这里可以添加主要内容","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 923, top: 167, width: 291, height: 126, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="000b58"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"这里可以添加主要内容这里可以添加主要内容这里可以添加主要内容这里可以添加主要内容","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 923, top: 484, width: 291, height: 126, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="000b59"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"egTextRun":[
+        {"r":{"t":"这里可以添加主要内容这里可以添加主要内容这里可以添加主要内容这里可以添加主要内容","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"292929"}}},"lang":"zh-CN","altLang":"en-US","latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ]}
+    ]}} style={{ position: 'absolute', left: 75, top: 484, width: 291, height: 126, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="000b5a"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"这里可以","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":2200,"b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"en-US","altLang":"zh-CN","sz":2200,"b":true}},
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"添加标题一","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":2200,"b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"en-US","altLang":"zh-CN","sz":2200,"b":true}}
+    ]}} style={{ position: 'absolute', left: 397, top: 207, width: 183, height: 81, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="000b5b"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"这里可以","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":2200,"b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"en-US","altLang":"zh-CN","sz":2200,"b":true}},
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"添加标题二","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":2200,"b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"en-US","altLang":"zh-CN","sz":2200,"b":true}}
+    ]}} style={{ position: 'absolute', left: 690, top: 207, width: 183, height: 81, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="000b5c"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"这里可以","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":2200,"b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"en-US","altLang":"zh-CN","sz":2200,"b":true}},
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"添加标题三","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":2200,"b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"en-US","altLang":"zh-CN","sz":2200,"b":true}}
+    ]}} style={{ position: 'absolute', left: 414, top: 497, width: 183, height: 81, display: 'flex' }} />
+
+    {/* 文本框 */}
+    <Shape id="000b5d"  preset="rect" ln={{"egLineFillProperties":{"noFill":true},"w":9525}} prstGeom={{"prst":5}} txBody={{"bodyPr":{"anchor":1,"spAutoFit":true},"p":[
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"这里可以","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":2200,"b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"en-US","altLang":"zh-CN","sz":2200,"b":true}},
+      {"pPr":{"algn":2},"egTextRun":[
+        {"r":{"t":"添加标题四","rPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"zh-CN","altLang":"en-US","sz":2200,"b":true,"latin":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122},"ea":{"typeface":"微软雅黑","panose":"020B0503020204020204","pitchFamily":34,"charset":-122}}}}
+      ],"endParaRPr":{"solidFill":{"egColorChoice":{"srgbClr":{"val":"FFFFFF"}}},"lang":"en-US","altLang":"zh-CN","sz":2200,"b":true}}
+    ]}} style={{ position: 'absolute', left: 661, top: 497, width: 184, height: 81, display: 'flex' }} />
+</Slide>

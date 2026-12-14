@@ -1,0 +1,10 @@
+# 原始数据按字节原样保存，不做换行符转换
+data/raw/** -text
+*.pptx binary
+*.docx binary
+*.xlsx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary

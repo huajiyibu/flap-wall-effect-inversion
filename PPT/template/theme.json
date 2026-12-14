@@ -1,0 +1,26 @@
+{
+  "colorScheme": {
+    "dk1": "004C54",
+    "lt1": "009EB0",
+    "dk2": "DDDDDD",
+    "lt2": "808080",
+    "accent1": "292929",
+    "accent2": "FFFFFF",
+    "accent3": "AACCD4",
+    "accent4": "004046",
+    "accent5": "ACACAC",
+    "accent6": "E7E7E7",
+    "hlink": "B3B3B3",
+    "folHlink": "404040"
+  },
+  "fontScheme": {
+    "majorFont": {
+      "latin": "Arial",
+      "ea": "微软雅黑"
+    },
+    "minorFont": {
+      "latin": "Arial",
+      "ea": "微软雅黑"
+    }
+  }
+}

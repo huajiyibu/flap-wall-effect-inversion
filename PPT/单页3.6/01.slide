@@ -1,0 +1,29 @@
+<Slide style={{ position: 'relative', overflow: 'hidden' }}>
+
+    <Shape id="hdr1" background={{"color":"#004C54"}} ln={{"egLineFillProperties":{"noFill":true},"w":9525}} style={{ position: 'absolute', left: 45, top: 23, width: 50, height: 59, background: '#004C54', clipPath: 'path("M0.209 0.648 C0.267 0.648, 0.319 0.667, 0.357 0.699, L0.678 0.483 C0.667 0.465, 0.662 0.445, 0.662 0.424, C0.662 0.398, 0.669 0.374, 0.683 0.354, L0.470 0.203 C0.446 0.222, 0.413 0.233, 0.378 0.233, C0.301 0.233, 0.239 0.181, 0.239 0.116, C0.239 0.053, 0.301 0.000, 0.378 0.000, C0.453 0.000, 0.516 0.053, 0.516 0.116, C0.516 0.134, 0.510 0.151, 0.503 0.166, L0.718 0.319 C0.747 0.295, 0.787 0.282, 0.831 0.282, C0.923 0.282, 1.000 0.345, 1.000 0.424, C1.000 0.502, 0.923 0.567, 0.831 0.567, C0.782 0.567, 0.739 0.549, 0.707 0.521, L0.390 0.736 C0.408 0.761, 0.418 0.791, 0.418 0.824, C0.418 0.921, 0.324 1.000, 0.209 1.000, C0.094 1.000, 0.000 0.921, 0.000 0.824, C0.000 0.727, 0.094 0.648, 0.209 0.648, Z")' }} />
+
+    <Text style={{ position: 'absolute', left: 106, top: 20, width: 700, fontSize: 30, fontWeight: 'bold', color: '#292929' }}>3.6 偏离的度量</Text>
+
+    <Text style={{ position: 'absolute', left: 120, top: 92, width: 1040, fontSize: 15, color: '#3A3A3A' }}>判断某个相位偏离基线多少，有两种度量方式，作为两个实验组。</Text>
+
+    <Connector id="div" type="line" style={{ position: 'absolute', left: 640, top: 140, width: 0, height: 420, stroke: '#C9D2DA', strokeWidth: 1 }} />
+
+    <Text style={{ position: 'absolute', left: 120, top: 150, width: 480, fontSize: 21, fontWeight: 'bold', color: '#0F3D68' }}>3.6.1 相位比值</Text>
+    <Text style={{ position: 'absolute', left: 120, top: 192, width: 480, fontSize: 17, color: '#292929' }}>r(φₙ) = c(φₙ) / b(φₙ)，n = 1…64</Text>
+    <Text style={{ position: 'absolute', left: 120, top: 232, width: 480, fontSize: 13.5, color: '#3A3A3A', lineHeight: 1.95 }}>
+        · r = 1：该相位与远地一致，没有壁面影响{'\n'}
+        · r ≠ 1：偏离量 r − 1 就是壁面在该相位造成的相对变化{'\n'}
+        · 用比值而不用差值：整机加速或推力变化会同时放大 b 与 c，相除即抵消，剩下的只有形状差异{'\n'}
+        · 比值在各相位上并不均匀：壁面改变的是前缘涡，中行程最强、反转点最弱，因此 r − 1 在 64 个点上的分布本身就带着高度的信息
+    </Text>
+
+    <Text style={{ position: 'absolute', left: 680, top: 150, width: 480, fontSize: 21, fontWeight: 'bold', color: '#0F3D68' }}>3.6.2 信息项</Text>
+    <Text style={{ position: 'absolute', left: 680, top: 192, width: 480, fontSize: 17, color: '#292929' }}>I(β) = (β − μ)² / 2σ² + 常数</Text>
+    <Text style={{ position: 'absolute', left: 680, top: 232, width: 480, fontSize: 13.5, color: '#3A3A3A', lineHeight: 1.95 }}>
+        · 另一种写法：把观测量换成「有多反常」，I(β) = −log p(β){'\n'}
+        · 设 β 在远地飞时服从正态分布，代入即得上面的式子{'\n'}
+        · 所以它本质上就是标准化残差的平方，(μ, σ) 按相位、由远地数据标定{'\n'}
+        · 与比值的差别：对小噪声，比值线性放大、信息项被 σ² 压掉；对大偏离，比值仍线性、信息项急剧放大
+    </Text>
+
+</Slide>
