@@ -18,6 +18,20 @@ sessions:
 board:
   fit_per_flight: true
 
+# 高度 h
+height:
+  # 机体放在板面上时，位置最低的小球中心到板面的距离（实测）
+  marker_center_offset_mm: 10.5
+  # h = 所列小球中心到板面距离的平均 - marker_center_offset_mm
+  # 小球编号对应动捕文件里的 Marker1–4，由各架次的高度统计得出，待与实物核对
+  airframes:
+    1: {name: 1号机, low_markers: [2, 4]}
+    2: {name: 2号机, low_markers: [1, 3]}
+  default_airframe: 2
+  # 例外：某些架次使用的机体
+  airframe_by_flight:
+    1: 1
+
 # 动捕缺失门控。不通过的架次整条不处理，原因写入门控报告。
 gates:
   # 含缺失的帧占总帧数的比例上限
