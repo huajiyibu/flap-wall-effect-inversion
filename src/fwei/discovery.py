@@ -21,13 +21,17 @@ def _single(paths: list[Path]) -> Path:
     return paths[0]
 
 
+EXCLUDED_TAG = "_EXCLUDED"   # 文件名带此标记的架次已排除，不进入流水线
+
+
 def find_flights(session: dict, root: Path) -> list[FlightFiles]:
     mocap_dir = root / session["mocap_dir"]
     fc_dir = root / session["fc_dir"]
     prefix = session["fc_flight_prefix"]
     overrides = session.get("fc_overrides", {})
 
-    birds = sorted(mocap_dir.glob("*fly_*-bird*.trc"))
+    birds = sorted(p for p in mocap_dir.glob("*fly_*-bird*.trc")
+                   if EXCLUDED_TAG not in p.name)
     out: list[FlightFiles] = []
     for bird in birds:
         k = int(bird.name.split("fly_")[1].split("-")[0])
@@ -35,6 +39,7 @@ def find_flights(session: dict, root: Path) -> list[FlightFiles]:
         # 飞控文件名形如 "1-6悬停2号机-2026...csv"：前缀 + 架次号 + 非数字字符
         fc_k = overrides.get(k, k)
         fc = [p for p in fc_dir.glob("*.csv")
-              if re.match(rf"^{re.escape(prefix)}{fc_k}(?!\d)", p.name)]
+              if re.match(rf"^{re.escape(prefix)}{fc_k}(?!\d)", p.name)
+              and EXCLUDED_TAG not in p.name]
         out.append(FlightFiles(k, bird, plane, fc[0] if fc else None))
     return sorted(out, key=lambda f: f.index)

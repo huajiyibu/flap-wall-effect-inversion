@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from fwei.config import load_config       # noqa: E402
-from fwei.discovery import find_flights   # noqa: E402
+from fwei.discovery import EXCLUDED_TAG, find_flights  # noqa: E402
 from fwei.gate import evaluate_gate       # noqa: E402
 from fwei.io.trc import read_trc          # noqa: E402
 
@@ -44,7 +44,15 @@ def main() -> int:
                   f"{len(trc.frame):6d} {trc.time[-1]:6.1f} {g.missing_frame_ratio:6.1%} "
                   f"{g.run_missing_ratio:6.1%} {g.longest_run:6d} {g.max_gap_s:8.2f}  {verdict}")
 
-    print("\n门控未通过的架次会在流水线中整条排除。")
+        excluded = sorted(
+            [p.name for p in (ROOT / session["mocap_dir"]).glob(f"*{EXCLUDED_TAG}*")]
+            + [p.name for p in (ROOT / session["fc_dir"]).glob(f"*{EXCLUDED_TAG}*")])
+        if excluded:
+            print(f"\n已用文件名备注排除（含 {EXCLUDED_TAG}，不进入流水线）：{len(excluded)} 个文件")
+            for name in excluded:
+                print(f"    {name}")
+
+    print("\n门控未通过的架次会在流水线中整条排除；已排除的架次改名为带 _EXCLUDED 后缀。")
     return 0
 
 

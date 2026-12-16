@@ -10,6 +10,7 @@ import numpy as np  # noqa: E402
 
 from fwei.board import Plane  # noqa: E402
 from fwei.discovery import find_flights  # noqa: E402
+from fwei.fill import fill_missing  # noqa: E402
 from fwei.height import compute_height, lowest_markers  # noqa: E402
 from fwei.io.trc import TrcData  # noqa: E402
 
@@ -73,10 +74,13 @@ class DiscoveryTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for name in ["20261214-fly_8-bird2_1214.trc", "20261214-fly_8-plane_1214.trc",
-                         "20261214-fly_9-bird2_1214.trc", "20261214-fly_9-plane_1214.trc"]:
+                         "20261214-fly_9-bird2_1214.trc", "20261214-fly_9-plane_1214.trc",
+                         "20261214-fly_10-bird2_1214_EXCLUDED.trc",
+                         "20261214-fly_10-plane_1214_EXCLUDED.trc"]:
                 (root / "mocap").mkdir(exist_ok=True)
                 (root / "mocap" / name).touch()
-            for name in ["1-8静止标定-2026.csv", "1-10动捕-2026.csv", "0-1测试-2026.csv"]:
+            for name in ["1-8静止标定-2026.csv", "1-10动捕-2026.csv",
+                         "1-10动捕-2026_EXCLUDED.csv", "0-1测试-2026.csv"]:
                 (root / "fc").mkdir(exist_ok=True)
                 (root / "fc" / name).touch()
             session = {"mocap_dir": "mocap", "fc_dir": "fc", "fc_flight_prefix": "1-",
@@ -86,6 +90,36 @@ class DiscoveryTest(unittest.TestCase):
         self.assertEqual(flights[0].fc.name, "1-8静止标定-2026.csv")
         self.assertEqual(flights[1].fc.name, "1-8静止标定-2026.csv")
         self.assertEqual(flights[1].bird.name, "20261214-fly_9-bird2_1214.trc")
+
+
+class FillTest(unittest.TestCase):
+    def test_single_frame_uses_neighbor_mean(self):
+        xyz = np.zeros((5, 1, 3))
+        xyz[:, 0, 0] = [0, 10, 20, 30, 40]
+        xyz[2, 0] = np.nan
+        fill = fill_missing(xyz, np.arange(5) / 120.0)
+        np.testing.assert_allclose(fill.xyz[:, 0, 0], [0, 10, 20, 30, 40])
+        self.assertEqual(fill.filled_mask[:, 0].tolist(), [False, False, True, False, False])
+        self.assertEqual([r.kind for r in fill.records], ["single"])
+
+    def test_run_uses_linear_interpolation(self):
+        xyz = np.zeros((6, 1, 3))
+        xyz[:, 0, 0] = [0, 10, 20, 30, 40, 50]
+        xyz[1:4, 0] = np.nan                  # 第 2–4 帧缺失
+        fill = fill_missing(xyz, np.arange(6) / 120.0)
+        np.testing.assert_allclose(fill.xyz[:, 0, 0], [0, 10, 20, 30, 40, 50])
+        self.assertEqual(fill.filled_mask[:, 0].tolist(), [False, True, True, True, False, False])
+        self.assertEqual(fill.records[0].kind, "run")
+        self.assertEqual(fill.records[0].frames, 3)
+
+    def test_boundary_uses_nearest_valid(self):
+        xyz = np.zeros((5, 1, 3))
+        xyz[:, 0, 2] = [10, 20, 30, 40, 50]
+        xyz[3:, 0] = np.nan                   # 尾部两帧缺失
+        fill = fill_missing(xyz, np.arange(5) / 120.0)
+        np.testing.assert_allclose(fill.xyz[:, 0, 2], [10, 20, 30, 30, 30])
+        self.assertEqual(fill.records[0].kind, "boundary")
+        self.assertEqual(fill.records[0].frames, 2)
 
 
 if __name__ == "__main__":
