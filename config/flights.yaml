@@ -44,16 +44,24 @@ gates:
   # 动捕时间戳断档上限
   max_timestamp_gap_s: 1.0
 
-# 缺失补全
+# 缺失补全（阶段 1）：用其余 3 个可见球 + 共享刚体模板反算，不用线性插值
 gap_fill:
-  # 孤立的单帧缺失：取前后相邻两帧的平均
-  isolated: neighbor_mean
-  # 连续多帧缺失（门控允许范围内的）：按前后两帧线性插值
-  run: linear
+  method: rigid_reconstruction
+  # 模板由同一架飞机的其它架次标定；当前目标架次为 7,8,9,10,11,13（均为 2 号机）
+  # 反算精度见 reports/rigid_check/leave_one_out.csv
 
-# 裁剪：只保留实际飞行段。阈值为暂定值，待确认。
+# 对齐（阶段 2）：手晃段角速度 vs 飞控陀螺仪互相关，求时间偏移
+align:
+  # 动捕角速度模长 与 飞控陀螺仪模长 求相关的时间窗口（动捕时间，s）
+  window_s: [0.0, 10.0]
+  # 偏移搜索范围（s），以电脑时钟的秒级差为初值
+  search_halfwidth_s: 1.5
+  # 飞控重采样方式：用计数器重建均匀时间轴后线性插值
+  fc_timebase: counter
+
+# 裁剪（阶段 3）：只保留实际飞行段
 crop:
-  # 机体离板面高度超过该值视为在飞
-  min_height_mm: 30
-  # 在飞状态至少持续这么久才算一段飞行
-  min_duration_s: 0.5
+  # 起飞：飞控电机输出油门 CTRLOUT_THR 首次超过该值（手拿时高度也有 1.2 m，不能只看高度）
+  motor_on_throttle: 100
+  # 落地：起飞后高度 h 掉到该值以下并保持；最后一个高于它的帧作为终点
+  land_height_mm: 100
