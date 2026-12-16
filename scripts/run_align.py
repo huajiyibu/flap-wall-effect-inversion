@@ -80,7 +80,9 @@ def main() -> int:
     trc = read_trc(ROOT / "data/raw/20261214/mocap" / f"20261214-fly_{k}-bird2_1214.trc")
     sod = dt.datetime.fromtimestamp(trc.timestamp[0] / 1000.0)
     sod_s = sod.hour * 3600 + sod.minute * 60 + sod.second + sod.microsecond / 1e6
-    t_m_rel = trc.time
+    # 动捕时间轴用 TRC Timestamp（真实采集时刻）。TRC 的 Time 列是帧号/120，
+    # 动捕丢帧时（fly_7/fly_10）它会压缩时间、丢掉间隙；时间戳才包含真实间隔。
+    t_m_rel = (trc.timestamp - trc.timestamp[0]) / 1000.0
     t_m_abs = sod_s + t_m_rel
 
     # 飞控（配对关系：fly_9 -> 1-8，其余同号）
@@ -89,10 +91,25 @@ def main() -> int:
                 if re.match(rf"^1-{fc_k}(?!\d)", p.name)]
     fc_path = fc_files[0]
     header, pc_ms, ts, x = read_fc(fc_path)
-    # 用计数器拟合电脑时钟：pc = a + b*ts，去抖；然后用 tick 重建均匀时间轴
-    b, a = np.polyfit(ts, pc_ms, 1)
-    t_fc_abs = (a + b * ts) / 1000.0
-    rate_hz = 1000.0 / b
+    # 飞控时间轴：优先用 Time_Stamp 计数器（200 Hz 左右）拟合电脑时钟，去抖、校正走速。
+    # 若计数器异常（fly_7 的 1-7 文件计数器不单调/卡死、拟合出 876 Hz），退回电脑时钟 Time 列，
+    # 并去掉同一毫秒的重复行（电脑时钟分辨率 1 ms）。
+    rate_hz = float("nan")
+    timebase = "counter"
+    if len(ts) > 2 and np.all(np.diff(ts) > 0):
+        b, a = np.polyfit(ts, pc_ms, 1)
+        rate_hz = 1000.0 / b
+        if not (100.0 < rate_hz < 400.0):
+            rate_hz = float("nan")
+            timebase = "pc_clock"
+    else:
+        timebase = "pc_clock"
+    if timebase == "counter":
+        t_fc_abs = (a + b * ts) / 1000.0
+    else:
+        keep = np.r_[True, np.diff(pc_ms) > 0]
+        pc_ms, x = pc_ms[keep], x[keep]
+        t_fc_abs = pc_ms / 1000.0
     # 电脑时钟原始值（未拟合）用来给粗偏移
     clock_offset = float(pc_ms[0] / 1000.0 - t_m_abs[0])
 
@@ -101,10 +118,14 @@ def main() -> int:
                            for kk in (7, 9, 10, 11) if kk != k})
     omega = angular_speed(P, body, t_m_rel)
     gmag = np.sqrt((x[:, 2:5] ** 2).sum(axis=1))
+    # 轻度高斯平滑（约 25 ms），压掉逐帧差分/陀螺噪声，让相关峰更稳；偏移精度不受影响
+    from scipy.ndimage import gaussian_filter1d
+    omega_s = gaussian_filter1d(omega, 3)
+    gmag_s = gaussian_filter1d(gmag, 3)
     w0, w1 = args.window
     sel = (t_m_rel >= w0) & (t_m_rel <= w1)
     # 互相关在动捕时间轴上做：飞控信号按 (t_m_abs - offset) 取值
-    offset, corr = estimate_offset(t_m_abs[sel], omega[sel], t_fc_abs, gmag, lo=-halfwidth, hi=halfwidth, dt=0.001)
+    offset, corr = estimate_offset(t_m_abs[sel], omega_s[sel], t_fc_abs, gmag_s, lo=-halfwidth, hi=halfwidth, dt=0.001)
 
     # 重采样飞控到动捕时间轴：飞控在动捕时间中的位置
     t_fc_mapped = t_fc_abs + offset - sod_s   # 变成“动捕文件起点后的秒数”
@@ -127,9 +148,10 @@ def main() -> int:
         fc_clock_offset_s=clock_offset,
         offset_corr_s=float(offset),
         corr_at_best=float(corr),
-        corr_at_clock_only=float(estimate_offset(t_m_abs[sel], omega[sel], t_fc_abs, gmag, lo=0.0, hi=0.0, dt=0.001)[1]),
+        corr_at_clock_only=float(estimate_offset(t_m_abs[sel], omega_s[sel], t_fc_abs, gmag_s, lo=0.0, hi=0.0, dt=0.001)[1]),
         window_s=[w0, w1],
-        fc_counter_rate_hz=float(rate_hz),
+        fc_counter_rate_hz=float(rate_hz) if np.isfinite(rate_hz) else None,
+        fc_timebase=timebase,
         fc_span_mapped_s=[float(t_fc_mapped[0]), float(t_fc_mapped[-1])],
         mocap_span_s=[float(t_m_rel[0]), float(t_m_rel[-1])],
         n_rows=int(len(aligned)),

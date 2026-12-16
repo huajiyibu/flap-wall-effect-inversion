@@ -1,10 +1,12 @@
 """阶段 3（裁剪）：只保留实际飞行段。
 
-裁剪规则（暂定，参数在 config/flights.yaml 的 crop 段，可改）：
-- 起飞：飞控电机输出油门启动（CTRLOUT_THR > 100）的第一帧。
+裁剪规则（参数在 config/flights.yaml 的 crop 段，可改）：
+- 起飞：飞控电机输出油门首次超过阈值（CTRLOUT_THR > motor_on_throttle）。
   手拿在手里的时候高度也在 1.2 m 左右，所以不能只看高度；也不用 RCTHR（那是遥控输入，早 0.1 s）。
-- 落地：起飞之后高度 h 掉到落地阈值（100 mm）以下并保持（不弹回空中）的第一刻；
-  取最后一个 h > 100 mm 的帧作为飞行终点。
+- 结束：以下任一条件先满足即结束（“或”的关系）：
+    (1) 落地：高度 h 掉到 land_height_mm 以下并且不再回到阈值以上；取最后一个仍在空中的帧作为终点。
+    (2) 油门关：CTRLOUT_THR 掉到 motor_off_throttle（默认与起飞同阈值 100）以下；取它前一帧作为终点。
+  两个都没触发（记录在飞行途中结束）时保留到数据末尾，end_reason 记为 recording_end。
 输出（版本化）：
   data/processed/20261214/03_crop/fly_<k>_cropped_v<N>.csv
   reports/crop/fly_<k>_crop_report_v<N>.json
@@ -26,6 +28,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from fwei.board import Plane  # noqa: E402
 from fwei.config import load_config  # noqa: E402
+from fwei.crop import find_flight_segment  # noqa: E402
 from fwei.io.trc import read_trc  # noqa: E402
 
 STAGE_DIR = ROOT / "data" / "processed" / "20261214" / "03_crop"
@@ -51,7 +54,8 @@ def main() -> int:
     ccfg = cfg.get("crop", {})
     if args.land_mm is None:
         args.land_mm = float(ccfg.get("land_height_mm", HEIGHT_LAND_MM))
-    motor_thr = float(ccfg.get("motor_on_throttle", 100))
+    motor_on = float(ccfg.get("motor_on_throttle", 100))
+    motor_off = float(ccfg.get("motor_off_throttle", motor_on))
     hcfg = cfg["height"]
     airframe_id = hcfg["airframe_by_flight"].get(k, hcfg["default_airframe"])
     low = [m - 1 for m in hcfg["airframes"][airframe_id]["low_markers"]]
@@ -64,40 +68,33 @@ def main() -> int:
     al = pd.read_csv(d2 / f"fly_{k}_aligned_v{va}.csv")
     t = al["time_s"].to_numpy()
 
-    # 高度 h
+    # 高度 h：最低两球中心到板面距离的平均 − 10.5 mm
     pl = read_trc(ROOT / "data/raw/20261214/mocap" / f"20261214-fly_{k}-plane_1214.trc")
     plane = Plane.fit(np.nanmean(pl.xyz, axis=0))
     P = al[[f"{ax}{j}" for j in range(1, 5) for ax in "xyz"]].to_numpy().reshape(-1, 4, 3)
     dist = plane.distance(P)
     h = np.mean(dist[:, low], axis=1) - offset_mm
-
-    # 起飞：电机输出油门首次超过阈值（RCTHR 是遥控输入，会早约 0.1 s，不用它）
     thr = al["CTRLOUT_THR"].to_numpy()
-    motor = np.abs(thr) > motor_thr
-    idx_on = np.where(motor)[0]
-    if len(idx_on) == 0:
-        raise SystemExit("没有检测到电机启动")
-    i0 = int(idx_on[0])
 
-    # 落地：起飞之后 h 掉到阈值以下且不再回到空中
-    below = (h < args.land_mm) & (np.arange(len(t)) > i0)
-    idx_below = np.where(below)[0]
-    # 找最后一次从 h>=threshold 进入 h<threshold 的时刻（“最后一次下降穿过”）
-    crossing = None
-    for i in idx_below:
-        # 之后是否持续在阈值以下（允许到数据结束）
-        if np.all(h[i:] < args.land_mm):
-            crossing = i
-            break
-    if crossing is None:
-        raise SystemExit("没有检测到落地")
-    i1 = crossing - 1  # 最后一个还在空中的帧
+    seg_info = find_flight_segment(
+        h, thr, land_mm=args.land_mm, motor_on=motor_on, motor_off=motor_off
+    )
+    if not seg_info["ok"]:
+        print(json.dumps(dict(flight=k, ok=False, reason=seg_info["reason"]), ensure_ascii=False))
+        return 2
+    i0, i1 = seg_info["i0"], seg_info["i1"]
+    # 只有起飞、没有任何结束触发（一启动就结束或判定为空）的保护
+    if i1 <= i0:
+        raise SystemExit("飞行段为空：起飞与结束落在同一帧或相邻帧，请检查阈值")
 
     seg = al.iloc[i0:i1 + 1].copy()
     seg.insert(2, "h_mm", h[i0:i1 + 1])
     v = next_version(STAGE_DIR, f"fly_{k}_cropped_v{{v}}.csv")
     out_csv = STAGE_DIR / f"fly_{k}_cropped_v{v}.csv"
     seg.to_csv(out_csv, index=False, encoding="utf-8-sig")
+
+    def _t(idx):
+        return None if idx is None else float(t[idx])
 
     report = dict(
         flight=k,
@@ -108,8 +105,12 @@ def main() -> int:
         start_frame=int(al["frame"].iloc[i0]),
         end_frame=int(al["frame"].iloc[i1]),
         n_frames=int(len(seg)),
-        motor_on_rule=f"CTRLOUT_THR>{motor_thr:g}",
-        landing_rule=f"last frame above h={args.land_mm} mm before staying below",
+        start_reason=f"CTRLOUT_THR>{motor_on:g}",
+        end_reason=seg_info["reason"],
+        landing_time_s=_t(seg_info["land_excl"]),
+        motor_off_time_s=_t(seg_info["motor_off_excl"]),
+        landing_rule=f"h stays below {args.land_mm:g} mm after landing (last frame with h>={args.land_mm:g} mm is the end)",
+        motor_off_rule=f"|CTRLOUT_THR|<={motor_off:g}",
         h_min_mm=float(np.nanmin(h[i0:i1 + 1])),
         h_max_mm=float(np.nanmax(h[i0:i1 + 1])),
         h_median_mm=float(np.nanmedian(h[i0:i1 + 1])),

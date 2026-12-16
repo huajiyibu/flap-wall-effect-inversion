@@ -14,12 +14,13 @@ def angular_speed(P: np.ndarray, template: np.ndarray, time: np.ndarray) -> np.n
     t = np.empty((n, 3))
     for i in range(n):
         R[i], t[i] = kabsch(template, P[i])
-    dt = np.median(np.diff(time))
+    # 逐帧用真实时间差（动捕丢帧时相邻帧间隔会大于 1/120 s，不能用中位数当定步长）
+    dt = np.diff(time)
     w = np.zeros(n)
     for i in range(1, n):
         dR = R[i] @ R[i - 1].T
         c = np.clip((np.trace(dR) - 1) / 2, -1.0, 1.0)
-        w[i] = np.arccos(c) / dt
+        w[i] = np.arccos(c) / dt[i - 1] if dt[i - 1] > 0 else 0.0
     w[0] = w[1]
     return w
 
